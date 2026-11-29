@@ -298,6 +298,12 @@ p {
     padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px);
 }
 .split-text { border-right: 2px solid #C9A86A; }
+.about-section {
+  background-image: url("images/home_background.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
 .split-media { display: flex; align-items: center; justify-content: center; }
 .split-section h2 { text-align: left; }
 .split-section h2::after {

@@ -18,17 +18,13 @@ body {
     animation: change 10s infinite ease-in-out;
 }
 
-.page-content h2 {
-    margin: 0;
-}
-
 .page-content p {
     margin: 20px 0 0;
 }
 .split-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: #F1E7D4;
+    background: #f5e9d3;
     border-top: 2px solid #C9A86A;
 }
 .split-text,
@@ -65,16 +61,19 @@ body {
 }
 
 body {
-    background-color: #F5E9D3;
+    background-color: #f5e9d3;
 }
 
 #about .about-intro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     border: 2px solid #C9A86A;
+    background-image: url("images/about_background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 #about .about-intro .split-media {
     min-width: 0;
-    border-right: 2px solid #C9A86A;
 }
 #about .about-intro .split-text {
     min-width: 0;
@@ -82,6 +81,10 @@ body {
     align-self: center;
     text-align: left;
 }
+#about .about-intro .split-text > h3,
+#about .about-intro .split-text > p {
+    color: #f5e9d3;
+    }
 #about .about-intro img {
     display: block;
     width: 100%;
@@ -90,10 +93,6 @@ body {
 }
 @media (max-width: 800px) {
     #about .about-intro { grid-template-columns: minmax(0, 1fr); }
-    #about .about-intro .split-media {
-        border-right: 0;
-        border-bottom: 2px solid #C9A86A;
-    }
 }
 
 .about-habinatin h4 {
@@ -103,10 +102,9 @@ body {
     margin: 1.8rem 0 0.6rem;
 }
 
-#about .about-habinatin > .about-list > h4 {
+#about .about-habinatin > .about-list > li > h4 {
     font-family: "Fraunces", serif;
 }
-
 .about-habinatin .about-tagline {
     text-align: center;
     font-family: "Fraunces", serif;
@@ -124,3 +122,118 @@ body {
 #about .about-habinatin .about-list p {
         font-size: 1.05rem;
         }
+
+#about > h2 {
+  font-size: 4rem;
+}
+
+/* Story cards: three on top, with the final pair centered beneath. */
+#about .about-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+}
+
+#about .about-list > li {
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+    padding: 24px;
+    border: 2px solid #C9A86A;
+    background: #FFFBF3;
+}
+
+#about .about-list > li > h4 {
+    margin: 0 0 0.6rem;
+}
+
+#about .about-list > li > p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+#about .about-list > li > p + p {
+    margin-top: 1rem;
+}
+
+/* Square photo frames for any story card, including future images. */
+#about .about-list > li .bag-photo,
+#about .about-list > li > img {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 300px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1.25rem;
+    border: 1px solid #C9A86A;
+    border-radius: 6px;
+    background: #F5E9D3;
+}
+
+#about .about-list > li > img {
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* Share heading height across the first row so its photo frames line up. */
+@media (min-width: 801px) {
+    @supports (grid-template-rows: subgrid) {
+        #about .about-list {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-template-rows: auto auto auto 24px auto;
+            column-gap: 24px;
+            row-gap: 0;
+        }
+        #about .about-list > li:nth-child(-n+3) {
+            display: grid;
+            grid-template-rows: subgrid;
+            grid-row: 1 / 4;
+            grid-column: span 2;
+        }
+        #about .about-list > li:nth-child(4) {
+            grid-column: 2 / span 2;
+            grid-row: 5;
+        }
+        #about .about-list > li:nth-child(5) {
+            grid-column: 4 / span 2;
+            grid-row: 5;
+        }
+    }
+    @supports not (grid-template-rows: subgrid) {
+        #about .about-list > li:nth-child(-n+3) > h4 {
+            min-height: 3.2em;
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    #about .about-list > li {
+        flex-basis: 100%;
+    }
+}
+.about-history { grid-template-columns: 1fr; border-bottom: 2px solid #C9A86A; 
+    background-color: #454c30;
+    border-top: 2px solid #C9A86A;
+}
+.about-history .history-text {
+    max-width: 70ch;
+    margin: 0 auto;
+}
+.about-history h2 {
+    margin: 0 0 1.5rem;
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    text-align: center;
+    color: #f5e9d3;
+}
+.about-history p {
+    min-height: 6rem;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    text-align: left;
+}
