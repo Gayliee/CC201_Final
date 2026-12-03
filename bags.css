@@ -116,20 +116,6 @@
     border-color: #922D1F;
 }
 
-/* ---------- Weave stripe divider ---------- */
-.weave-stripe {
-    height: 14px;
-    background: repeating-linear-gradient(
-        90deg,
-        #922D1F 0 18px,
-        #C69A5E 18px 21px,
-        #922D1F 21px 36px,
-        #E3A33B 36px 40px,
-        #3B2418 40px 45px,
-        #F5E9D3 45px 47px
-    );
-}
-
 /* ---------- Layout: sidebar + grid ---------- */
 .shop {
     display: grid;
