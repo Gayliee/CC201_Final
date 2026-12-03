@@ -305,6 +305,9 @@ p {
   background-repeat: no-repeat;
 }
 .split-media { display: flex; align-items: center; justify-content: center; }
+#region .split-media {
+    background: url("images/map-background.png") center / cover no-repeat;
+}
 .split-section h2 { text-align: left; }
 .split-section h2::after {
     content: "";
@@ -374,4 +377,28 @@ p {
     box-sizing: border-box;
     text-align: center;
     color: #922D1F;
+}
+
+/* Match the About page heading on the three individual pages. */
+.page-content:is(#bag, #region, #blog) > h2 {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 4rem;
+    overflow-wrap: anywhere;
+}
+.page-content:is(#bag, #region, #blog) > h2::after {
+    width: 150px;
+}
+@media (max-width: 400px) {
+    .page-content:is(#bag, #region, #blog) {
+        padding-inline: 8px;
+    }
+}
+@media (max-width: 350px) {
+    .page-content#bag {
+        padding-inline: 0;
+    }
+    .page-content#bag > h2 {
+        letter-spacing: -0.05em;
+    }
 }

@@ -1,33 +1,302 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+<meta charset="UTF-8">
 <title>HabiNatin - Bags</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-  background-color: #F5E9D3;
-}
-</style>
 <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="bags.css">
 </head>
-<body>
+<body class="bags-page">
 <nav class="navbar">
 
     <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
     <ul class="nav-links">
         <li><a href="index.html">HOME</a></li>
         <li><a href="about.html">ABOUT</a></li>
-        <li><a href="bag.html">BAGS</a></li>
+        <li><a href="bag.html" aria-current="page">BAGS</a></li>
         <li><a href="region.html">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
     </ul>
 </nav>
 
-<section class="page-content" id="bag">
-    <h2>FEATURED BAGS</h2>
+<!-- Page title + search -->
+<section class="page-content bags-hero" id="bag">
+    <h2>BAGS</h2>
+
+    <form class="bag-search" id="bagSearch" role="search">
+        <label class="search-field">
+            <span class="sr-only">Search bags</span>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search by bag name, region or material">
+        </label>
+        <button type="submit" class="btn btn-outline">SEARCH</button>
+        <label class="sort-field">
+            <span class="sr-only">Sort bags</span>
+            <select id="sortSelect">
+                <option value="featured">SORT: FEATURED</option>
+                <option value="price-asc">PRICE: LOW TO HIGH</option>
+                <option value="price-desc">PRICE: HIGH TO LOW</option>
+                <option value="name">NAME: A TO Z</option>
+            </select>
+        </label>
+    </form>
 </section>
+
+<div class="weave-stripe" aria-hidden="true"></div>
+
+<!-- Filter sidebar + bag grid -->
+<div class="shop">
+    <aside class="filter-panel" aria-label="Filter bags">
+        <h3>FILTER</h3>
+
+        <fieldset class="filter-group">
+            <legend>REGION</legend>
+            <div id="regionFilters"></div>
+        </fieldset>
+
+        <div class="filter-group">
+            <label for="materialSelect" class="filter-label">MATERIAL</label>
+            <select id="materialSelect">
+                <option value="">All materials</option>
+            </select>
+        </div>
+
+        <fieldset class="filter-group">
+            <legend>PRICE RANGE (&#8369;)</legend>
+            <div class="price-range">
+                <input type="number" id="priceMin" min="0" step="50" placeholder="Min" aria-label="Minimum price">
+                <span aria-hidden="true">&ndash;</span>
+                <input type="number" id="priceMax" min="0" step="50" placeholder="Max" aria-label="Maximum price">
+            </div>
+        </fieldset>
+
+        <button type="button" class="btn btn-outline btn-block" id="clearFilters">CLEAR FILTERS</button>
+    </aside>
+
+    <section class="results" aria-label="Bags">
+        <div class="results-bar">
+            <p id="resultCount" aria-live="polite"></p>
+            <p id="pageInfo"></p>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <p class="no-results" id="noResults" hidden>No bags match those filters. Try clearing a few.</p>
+
+        <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+    </section>
+</div>
+
+<script>
+    // ---------- Bag list ----------
+    // To add a photo for a bag, put the file in images/ and set "img" to its path.
+    var BAGS = [
+        { name: "Ilocano Inabel Tote",        region: "Ilocos Norte",   material: "Cotton", price: 1850, img: "images/bag-ilocano-inabel-cutout.png" },
+        { name: "Binakol Sling Bag",          region: "Ilocos Norte",   material: "Cotton", price: 1450 },
+        { name: "Igorot Weave Shoulder Bag",  region: "Cordillera",     material: "Cotton", price: 1650, img: "images/bag-igorot-weave-cutout.png" },
+        { name: "Kalinga Backpack",           region: "Cordillera",     material: "Cotton", price: 2200 },
+        { name: "Bicolano Abaca Handbag",     region: "Bicol",          material: "Abaca",  price: 1200, img: "images/bag-bicolano-abaca-cutout.png" },
+        { name: "Sinamay Clutch",             region: "Bicol",          material: "Abaca",  price: 850 },
+        { name: "Basey Banig Tote",           region: "Samar",          material: "Tikog",  price: 980 },
+        { name: "Tikog Coin Pouch",           region: "Samar",          material: "Tikog",  price: 350 },
+        { name: "Buri Market Bag",            region: "Bohol",          material: "Buri",   price: 650 },
+        { name: "Buri Raffia Sling",          region: "Bohol",          material: "Buri",   price: 780 },
+        { name: "Piña Evening Clutch",   region: "Aklan",          material: "Piña", price: 2800 },
+        { name: "Aklan Abaca Bayong",         region: "Aklan",          material: "Abaca",  price: 900 },
+        { name: "Hablon Tote",                region: "Iloilo",         material: "Cotton", price: 1350 },
+        { name: "Patadyong Pouch",            region: "Iloilo",         material: "Cotton", price: 750 },
+        { name: "T’nalak Shoulder Bag",  region: "South Cotabato", material: "Abaca",  price: 2500 },
+        { name: "T’nalak Coin Purse",    region: "South Cotabato", material: "Abaca",  price: 550 },
+        { name: "Yakan Saputangan Clutch",    region: "Basilan",        material: "Cotton", price: 1900 },
+        { name: "Yakan Sling Bag",            region: "Basilan",        material: "Cotton", price: 1600 },
+        { name: "Inaul Tote",                 region: "Maguindanao",    material: "Cotton", price: 2100 },
+        { name: "Inaul Wristlet",             region: "Maguindanao",    material: "Cotton", price: 900 }
+    ];
+    BAGS.forEach(function (b, i) { b.order = i; });
+
+    var PER_PAGE = 9;
+    var REGIONS = ["Ilocos Norte", "Cordillera", "Bicol", "Samar", "Bohol", "Aklan", "Iloilo", "South Cotabato", "Basilan", "Maguindanao"];
+    var MATERIALS = BAGS.map(function (b) { return b.material; })
+        .filter(function (m, i, all) { return all.indexOf(m) === i; })
+        .sort();
+
+    var state = { query: "", regions: [], material: "", min: null, max: null, sort: "featured", page: 1 };
+    var saved = {};
+
+    var grid = document.getElementById("shopGrid");
+    var pagination = document.getElementById("pagination");
+    var resultCount = document.getElementById("resultCount");
+    var pageInfo = document.getElementById("pageInfo");
+    var noResults = document.getElementById("noResults");
+    var searchInput = document.getElementById("searchInput");
+    var sortSelect = document.getElementById("sortSelect");
+    var materialSelect = document.getElementById("materialSelect");
+    var priceMin = document.getElementById("priceMin");
+    var priceMax = document.getElementById("priceMax");
+    var regionBox = document.getElementById("regionFilters");
+
+    // build region checkboxes and material options
+    REGIONS.forEach(function (r) {
+        var label = document.createElement("label");
+        label.className = "check";
+        label.innerHTML = '<input type="checkbox" value="' + r + '"><span>' + r + '</span>';
+        regionBox.appendChild(label);
+    });
+    MATERIALS.forEach(function (m) {
+        var opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        materialSelect.appendChild(opt);
+    });
+
+    function peso(n) {
+        return "₱" + n.toLocaleString("en-PH");
+    }
+
+    function filtered() {
+        var q = state.query.toLowerCase();
+        var list = BAGS.filter(function (b) {
+            if (q && (b.name + " " + b.region + " " + b.material).toLowerCase().indexOf(q) === -1) return false;
+            if (state.regions.length && state.regions.indexOf(b.region) === -1) return false;
+            if (state.material && b.material !== state.material) return false;
+            if (state.min !== null && b.price < state.min) return false;
+            if (state.max !== null && b.price > state.max) return false;
+            return true;
+        });
+        list.sort(function (a, b) {
+            if (state.sort === "price-asc") return a.price - b.price;
+            if (state.sort === "price-desc") return b.price - a.price;
+            if (state.sort === "name") return a.name.localeCompare(b.name);
+            return a.order - b.order;
+        });
+        return list;
+    }
+
+    function cardHTML(b) {
+        var photo = b.img
+            ? '<img src="' + b.img + '" alt="' + b.name + '" loading="lazy">'
+            : '<span class="photo-soon">Photo coming soon</span>';
+        var on = !!saved[b.name];
+        return '<article class="shop-card">' +
+            '<div class="shop-photo' + (b.img ? '' : ' is-empty') + '">' + photo + '</div>' +
+            '<div class="shop-info">' +
+                '<div>' +
+                    '<h4>' + b.name + '</h4>' +
+                    '<p class="shop-sub"><span class="region-tag">' + b.region + '</span> ' + b.material + '</p>' +
+                    '<p class="shop-price">' + peso(b.price) + '</p>' +
+                '</div>' +
+                '<button type="button" class="save-btn" data-name="' + b.name + '" aria-pressed="' + on + '" aria-label="Save ' + b.name + '">' +
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"></path></svg>' +
+                '</button>' +
+            '</div>' +
+        '</article>';
+    }
+
+    function render() {
+        var list = filtered();
+        var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        if (state.page > pages) state.page = pages;
+        var start = (state.page - 1) * PER_PAGE;
+        var shown = list.slice(start, start + PER_PAGE);
+
+        grid.innerHTML = shown.map(cardHTML).join("");
+        noResults.hidden = list.length > 0;
+
+        resultCount.textContent = list.length
+            ? "Showing " + (start + 1) + "–" + (start + shown.length) + " of " + list.length + " bags"
+            : "0 bags";
+        pageInfo.textContent = "Page " + state.page + " of " + pages;
+
+        pagination.innerHTML = "";
+        if (pages > 1) {
+            for (var p = 1; p <= pages; p++) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = p;
+                btn.dataset.page = p;
+                if (p === state.page) btn.setAttribute("aria-current", "page");
+                btn.setAttribute("aria-label", "Page " + p);
+                pagination.appendChild(btn);
+            }
+        }
+    }
+
+    function readNumber(input) {
+        return input.value === "" ? null : Number(input.value);
+    }
+
+    function update() {
+        state.page = 1;
+        render();
+    }
+
+    // ---------- Events ----------
+    document.getElementById("bagSearch").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.query = searchInput.value.trim();
+        update();
+    });
+    searchInput.addEventListener("input", function () {
+        state.query = searchInput.value.trim();
+        update();
+    });
+    sortSelect.addEventListener("change", function () {
+        state.sort = sortSelect.value;
+        update();
+    });
+    regionBox.addEventListener("change", function () {
+        state.regions = Array.prototype.map.call(
+            regionBox.querySelectorAll("input:checked"),
+            function (el) { return el.value; }
+        );
+        update();
+    });
+    materialSelect.addEventListener("change", function () {
+        state.material = materialSelect.value;
+        update();
+    });
+    [priceMin, priceMax].forEach(function (input) {
+        input.addEventListener("input", function () {
+            state.min = readNumber(priceMin);
+            state.max = readNumber(priceMax);
+            update();
+        });
+    });
+    document.getElementById("clearFilters").addEventListener("click", function () {
+        regionBox.querySelectorAll("input").forEach(function (el) { el.checked = false; });
+        materialSelect.value = "";
+        priceMin.value = "";
+        priceMax.value = "";
+        searchInput.value = "";
+        state.query = "";
+        state.regions = [];
+        state.material = "";
+        state.min = state.max = null;
+        update();
+    });
+    pagination.addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        state.page = Number(btn.dataset.page);
+        render();
+        document.querySelector(".results").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    grid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".save-btn");
+        if (!btn) return;
+        var name = btn.dataset.name;
+        saved[name] = !saved[name];
+        btn.setAttribute("aria-pressed", saved[name]);
+    });
+
+    render();
+</script>
 
 </body>
 </html>
