@@ -1,0 +1,118 @@
+/* =====================================================
+   footer.css - the site footer used on every page
+   (HABINATIN + social links on the left, Contact Us email form on the right).
+   Self-contained: it brings its own fonts and colors, so it looks the same
+   on every page, including the blog, which does not use style.css.
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:opsz,wght@14..32,400..700&display=swap');
+
+/* Let the footer reach the window edges (browsers add an 8px margin to <body> by default) */
+body:has(> .site-footer) { margin: 0; }
+
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #3B2418;
+    color: #F5E9D3;
+    border-top: 4px solid #E3A33B;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.footer-brand,
+.footer-contact { padding: 34px clamp(20px, 4vw, 56px) 38px; }
+.footer-brand { border-right: 2px solid rgba(201, 168, 106, 0.4); }
+
+.site-footer h2 {
+    font-family: "Fraunces", serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: #E3A33B;
+    margin: 0 0 10px;
+}
+.site-footer p {
+    position: static;
+    font-family: "Inter", sans-serif;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #F5E9D3;
+    margin: 0 0 18px;
+}
+
+.site-footer .social { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.site-footer .social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    border: 1.5px solid #C9A86A;
+    border-radius: 6px;
+    color: #F5E9D3;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.site-footer .social a:hover { background: #E3A33B; border-color: #E3A33B; color: #3B2418; }
+.site-footer .social svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+.site-footer .social svg .fill { fill: currentColor; stroke: none; }
+
+.site-footer .contact-row { display: flex; gap: 10px; max-width: 460px; }
+.site-footer .contact-row input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #3B2418;
+    background: #FFFBF3;
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+.site-footer .contact-row input.invalid { border-color: #e8705f; }
+.site-footer .btn-gold-sm {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #E3A33B;
+    color: #3B2418;
+    border: 2px solid #E3A33B;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.site-footer .btn-gold-sm:hover { background: #f0b758; border-color: #f0b758; }
+.site-footer .contact-msg { margin: 10px 0 0; font-size: 0.88rem; min-height: 1.4em; }
+.site-footer .contact-msg.ok { color: #BFD58A; }
+.site-footer .contact-msg.error { color: #FFB4A6; }
+
+.site-footer :focus-visible { outline: 3px solid #E3A33B; outline-offset: 2px; }
+
+/* Screen-reader-only label for the email box */
+.site-footer .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .site-footer { grid-template-columns: minmax(0, 1fr); }
+    .footer-brand { border-right: 0; border-bottom: 2px solid rgba(201, 168, 106, 0.4); }
+}

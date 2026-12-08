@@ -6,6 +6,7 @@
 <title>HabiNatin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="footer.css">
 
 <style>
 body {
@@ -789,55 +790,60 @@ body {
 
     <div class="home-blog-grid">
 
-        <a class="home-blog-card" href="blog.html#journal">
+        <!-- Featured stories: real news reports. Each card opens the original article.
+             Photos are the ones each outlet published with its story. -->
+        <a class="home-blog-card" target="_blank" rel="noopener"
+            href="https://tribune.net.ph/amp/story/2026/11/05/bea-millan-windorski-showcases-filipino-heritage-in-miss-universe-2026-departure-outfit">
 
             <img
-                src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
-                alt="Traditional woven textile pattern"
-                loading="lazy">
+                src="https://images.assettype.com/tribune/2026-11-05/8gt3x87h/IMG3070.jpeg?w=900&amp;auto=format&amp;q=70&amp;rect=0%2C146%2C1920%2C1080&amp;h=506&amp;fit=crop"
+                alt="Bea Millan-Windorski at her Miss Universe send-off (photo: Daily Tribune)"
+                loading="lazy" referrerpolicy="no-referrer">
 
-            <span class="blog-tag" data-i18n="tagWeaving">WEAVING</span>
+            <span class="blog-tag" data-i18n="tagWeaving">CELEBRITY STYLE · DAILY TRIBUNE</span>
 
-            <h3 data-i18n="post1Title">The quiet strength of an Abel Iloko loom</h3>
+            <h3 data-i18n="post1Title">Miss Universe PH Bea Millan-Windorski carries a solihiya bag</h3>
 
             <p data-i18n="post1Text">
-                Discover the careful hands and local materials that help keep weaving traditions alive.
+                For her Miss Universe 2026 send-off, the beauty queen paired Inabel fabric with a bag woven in the solihiya pattern.
             </p>
 
         </a>
 
 
-        <a class="home-blog-card" href="blog.html#journal">
+        <a class="home-blog-card" target="_blank" rel="noopener"
+            href="https://radar.ph/elevated-bayongs-or-baskets-could-be-the-luxury-accessory-that-filipino-designers-can-truly-rule/">
 
             <img
-                src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
-                alt="Handbag in warm natural tones"
-                loading="lazy">
+                src="https://radar.ph/wp-content/uploads/2026/04/Bayong.jpeg"
+                alt="Handwoven bayong bags (photo: Radar)"
+                loading="lazy" referrerpolicy="no-referrer">
 
-            <span class="blog-tag" data-i18n="tagGuide">BAG GUIDE</span>
+            <span class="blog-tag" data-i18n="tagGuide">BAG TRENDS · RADAR</span>
 
-            <h3 data-i18n="post2Title">What makes a good everyday bag?</h3>
+            <h3 data-i18n="post2Title">The elevated bayong is the new luxury bag</h3>
 
             <p data-i18n="post2Text">
-                Explore the form, weight, and thoughtful details behind a useful everyday carry-all.
+                Filipino designers are turning buntal, abaca, wicker and solihiya weaves into stylish, high-end bags.
             </p>
 
         </a>
 
 
-        <a class="home-blog-card" href="blog.html#journal">
+        <a class="home-blog-card" target="_blank" rel="noopener"
+            href="https://philstarlife.com/style/599260-adidas-woven-bayong-bags">
 
             <img
-                src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
-                alt="Structured handbag with a simple silhouette"
-                loading="lazy">
+                src="https://d2nnykqiaju69u.cloudfront.net/pslife_photos/Gretchen/649008507_1328607682633970_1962717733377634999_n.jpg"
+                alt="Adidas x Bayongciaga woven bags (photo: PhilSTAR Life)"
+                loading="lazy" referrerpolicy="no-referrer">
 
-            <span class="blog-tag" data-i18n="tagEdit">BAG EDIT</span>
+            <span class="blog-tag" data-i18n="tagEdit">COLLAB · PHILSTAR LIFE</span>
 
-            <h3 data-i18n="post3Title">The shape of a good carry bag</h3>
+            <h3 data-i18n="post3Title">Adidas x Bayongciaga turn the bayong sporty</h3>
 
             <p data-i18n="post3Text">
-                See how a considered silhouette can follow the way you move every day.
+                A limited run of woven bayong bags with Adidas’ three stripes, made with the local label Bayongciaga for Women’s Month.
             </p>
 
         </a>
@@ -851,66 +857,33 @@ body {
 </section>
 
 
-<!-- FOOTER: FOLLOWING YOUR PROVIDED WIREFRAME -->
-
-<footer class="home-footer">
-
-    <div class="home-footer-grid">
-
-        <!-- LEFT COLUMN: HABINATIN BRAND -->
-
-        <div class="footer-brand">
-
-            <h2>HABINATIN</h2>
-
-            <p data-i18n="tagline">
-                Handwoven stories from ten Philippine regions.
-            </p>
-
-            <div class="home-footer-social" aria-label="Social media">
-
-                <a href="#" aria-label="Facebook">f</a>
-
-                <a href="#" aria-label="Instagram">◎</a>
-
-                <a href="#" aria-label="YouTube">▻</a>
-
-            </div>
-
-        </div>
-
-
-        <!-- RIGHT COLUMN: CONTACT US -->
-
-        <div class="footer-contact">
-
-            <h2 data-i18n="contactTitle">CONTACT US</h2>
-
-            <form class="home-footer-form" id="contactForm">
-
-                <input
-                    type="email"
-                    id="contactEmail"
-                    placeholder="Your email"
-                    data-i18n-placeholder="emailPlaceholder"
-                    aria-label="Your email"
-                    required>
-
-                <button type="submit" data-i18n="sendBtn">SEND</button>
-
-            </form>
-
-            <p class="home-footer-status"
-                id="contactStatus"
-                aria-live="polite">
-                Ask about a bag or a weaver.
-            </p>
-
-        </div>
-
+<!-- ============ FEATURE: FOOTER (same on every page: brand + social links on the left, Contact Us form on the right) ============ -->
+<footer class="site-footer">
+    <div class="footer-brand">
+        <h2>HABINATIN</h2>
+        <p data-footer-i18n="footerTag">Handwoven stories from ten Philippine regions.</p>
+        <ul class="social">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.5 21v-7.5H16l.5-3h-3V8.8c0-.9.3-1.5 1.6-1.5h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2H8v3h2.5V21z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle class="fill" cx="16.8" cy="7.2" r="0.9"/></svg></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path class="fill" d="M10.2 9.4v5.2l4.4-2.6z"/></svg></a></li>
+        </ul>
     </div>
 
+    <!-- Contact form: checks the email and shows a message under the box (footer.js) -->
+    <form class="footer-contact" id="contact" novalidate>
+        <h2 data-footer-i18n="contactTitle">CONTACT US</h2>
+        <div class="contact-row">
+            <label class="sr-only" for="contactEmail" data-footer-i18n="emailLabel">Your email</label>
+            <input type="email" id="contactEmail" autocomplete="email" placeholder="Your email">
+            <button type="submit" class="btn-gold-sm" data-footer-i18n="sendBtn">SEND</button>
+        </div>
+        <p class="contact-msg" id="contactMsg" role="status">Ask about a bag or a weaver.</p>
+    </form>
 </footer>
+<script src="footer.js"></script>
 
 
 <script>
@@ -1118,17 +1091,14 @@ body {
             aboutP2: 'This is targeted towards Filipino locals, tourists and people who are interested in traditional crafts. The intention of this site is to tell people about these products and the people who make them in order to raise awareness and appreciation for Filipino weaving.',
             readMore: 'READ MORE',
             blogTitle: 'FROM THE BLOG',
-            tagWeaving: 'WEAVING', tagGuide: 'BAG GUIDE', tagEdit: 'BAG EDIT',
-            post1Title: 'The quiet strength of an Abel Iloko loom',
-            post1Text: 'Discover the careful hands and local materials that help keep weaving traditions alive.',
-            post2Title: 'What makes a good everyday bag?',
-            post2Text: 'Explore the form, weight, and thoughtful details behind a useful everyday carry-all.',
-            post3Title: 'The shape of a good carry bag',
-            post3Text: 'See how a considered silhouette can follow the way you move every day.',
-            seeAllPosts: 'SEE ALL BLOG POSTS',
-            contactTitle: 'CONTACT US', emailPlaceholder: 'Your email', sendBtn: 'SEND',
-            contactHint: 'Ask about a bag or a weaver.',
-            contactOk: 'Thank you! Your email address has been entered.'
+            tagWeaving: 'CELEBRITY STYLE · DAILY TRIBUNE', tagGuide: 'BAG TRENDS · RADAR', tagEdit: 'COLLAB · PHILSTAR LIFE',
+            post1Title: 'Miss Universe PH Bea Millan-Windorski carries a solihiya bag',
+            post1Text: 'For her Miss Universe 2026 send-off, the beauty queen paired Inabel fabric with a bag woven in the solihiya pattern.',
+            post2Title: 'The elevated bayong is the new luxury bag',
+            post2Text: 'Filipino designers are turning buntal, abaca, wicker and solihiya weaves into stylish, high-end bags.',
+            post3Title: 'Adidas x Bayongciaga turn the bayong sporty',
+            post3Text: 'A limited run of woven bayong bags with Adidas’ three stripes, made with the local label Bayongciaga for Women’s Month.',
+            seeAllPosts: 'SEE ALL BLOG POSTS'
         },
         fil: {
             navHome: 'TAHANAN', navAbout: 'TUNGKOL', navBags: 'MGA BAG', navRegion: 'REHIYON',
@@ -1148,17 +1118,14 @@ body {
             aboutP2: 'Para ito sa mga lokal na Pilipino, mga turista, at sinumang interesado sa tradisyonal na sining. Nais ng site na ito na ipakilala ang mga produktong ito at ang mga taong gumagawa nito upang mapalawak ang kaalaman at pagpapahalaga sa paghahabing Pilipino.',
             readMore: 'MAGBASA PA',
             blogTitle: 'MULA SA BLOG',
-            tagWeaving: 'PAGHAHABI', tagGuide: 'GABAY SA BAG', tagEdit: 'PILING BAG',
-            post1Title: 'Ang tahimik na lakas ng habihang Abel Iloko',
-            post1Text: 'Kilalanin ang maingat na mga kamay at lokal na materyales na nagpapanatiling buhay sa tradisyon ng paghahabi.',
-            post2Title: 'Ano ang bumubuo sa isang mahusay na pang-araw-araw na bag?',
-            post2Text: 'Alamin ang hugis, bigat, at maingat na detalye ng isang kapaki-pakinabang na bag sa araw-araw.',
-            post3Title: 'Ang hugis ng isang mahusay na bitbiting bag',
-            post3Text: 'Tingnan kung paano sinasabayan ng maingat na disenyo ang iyong galaw araw-araw.',
-            seeAllPosts: 'TINGNAN ANG LAHAT NG POST',
-            contactTitle: 'MAKIPAG-UGNAYAN', emailPlaceholder: 'Iyong email', sendBtn: 'IPADALA',
-            contactHint: 'Magtanong tungkol sa bag o sa manghahabi.',
-            contactOk: 'Salamat! Naitala na ang iyong email address.'
+            tagWeaving: 'ESTILO NG ARTISTA · DAILY TRIBUNE', tagGuide: 'USO SA BAG · RADAR', tagEdit: 'COLLAB · PHILSTAR LIFE',
+            post1Title: 'Miss Universe PH Bea Millan-Windorski, may dalang solihiya bag',
+            post1Text: 'Sa kanyang pag-alis para sa Miss Universe 2026, ipinares ng beauty queen ang telang Inabel sa bag na hinabi sa disenyong solihiya.',
+            post2Title: 'Ang pinagandang bayong ang bagong luxury bag',
+            post2Text: 'Ginagawang istilong mamahaling bag ng mga Pilipinong designer ang habing buntal, abaka, wicker at solihiya.',
+            post3Title: 'Ginawang sporty ng Adidas x Bayongciaga ang bayong',
+            post3Text: 'Limitadong labas ng mga habing bayong na may tatlong guhit ng Adidas, gawa kasama ang lokal na brand na Bayongciaga para sa Buwan ng Kababaihan.',
+            seeAllPosts: 'TINGNAN ANG LAHAT NG POST'
         }
     };
 
@@ -1176,8 +1143,8 @@ body {
             el.placeholder = text[el.dataset.i18nPlaceholder];
             el.setAttribute('aria-label', el.placeholder);
         });
-        var status = document.getElementById('contactStatus');
-        if (!status.dataset.sent) status.textContent = text.contactHint;
+        // the footer has its own text in footer.js
+        if (window.applyFooterLanguage) window.applyFooterLanguage(lang);
         ['en', 'fil'].forEach(function (code) {
             var btn = document.getElementById(code === 'en' ? 'languageEN' : 'languageFIL');
             btn.classList.toggle('is-active', code === lang);
@@ -1190,21 +1157,7 @@ body {
     document.getElementById('languageFIL').addEventListener('click', function () { setLanguage('fil'); });
     setLanguage(currentLang);
 
-
-    // CONTACT FORM
-    // Front-end confirmation only. No email service is connected.
-
-    document.getElementById('contactForm').addEventListener('submit', function (event) {
-
-        event.preventDefault();
-
-        var status = document.getElementById('contactStatus');
-        status.dataset.sent = 'true';
-        status.textContent = HOME_TEXT[currentLang].contactOk;
-
-        document.getElementById('contactForm').reset();
-
-    });
+    // The footer's Contact Us form is handled by footer.js
 
 </script>
 
