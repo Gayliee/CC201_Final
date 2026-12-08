@@ -1,87 +1,726 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html>
 
 <head>
 <title>HabiNatin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" type="text/css" href="style.css">
 
 <style>
 body {
   background-color: #F5E9D3;
 }
+
+/* HOMEPAGE: FROM THE BLOG */
+.home-blog {
+    padding: 42px 5% 48px;
+    background: #fbf5ea;
+    border-top: 1px solid #dec59c;
+}
+
+.home-blog-heading {
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.home-blog-heading h2 {
+    margin: 0;
+    color: #7b2a20;
+    font-size: 1.35rem;
+    letter-spacing: .04em;
+}
+
+.home-blog-heading .blog-gold-line {
+    width: 54px;
+    height: 2px;
+    margin: 10px auto 0;
+    background: #c69a5e;
+}
+
+.home-blog-grid {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-blog-card {
+    min-width: 0;
+    display: block;
+    padding: 7px 7px 12px;
+    background: #fffaf1;
+    border: 1px solid #e4d2b4;
+    color: #3b2418;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.home-blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px #5c150e18;
+}
+
+.home-blog-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.35 / 1;
+    object-fit: cover;
+    background: #ead8b8;
+}
+
+.home-blog-card .blog-tag {
+    display: inline-block;
+    margin: 9px 0 5px;
+    padding: 3px 6px;
+    background: #e3a33b;
+    color: #3b2418;
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.home-blog-card h3 {
+    margin: 2px 0 5px;
+    color: #7b2a20;
+    font-size: .88rem;
+    line-height: 1.25;
+}
+
+.home-blog-card p {
+    margin: 0;
+    color: #6b4a33;
+    font-size: .74rem;
+    line-height: 1.45;
+}
+
+.home-blog-more {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.home-blog-more a {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid #7b2a20;
+    color: #7b2a20;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+
+.home-blog-more a:hover {
+    background: #7b2a20;
+    color: #fff;
+}
+
+
+/* HEADER TOOLS: SEARCH, FAVORITES AND LANGUAGE */
+
+.navbar {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.navbar > img {
+    max-width: 100%;
+    height: auto;
+}
+
+.navbar .nav-links {
+    justify-content: center;
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.header-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 7px;
+    border: 1px solid #d9c6a5;
+    border-radius: 4px;
+    background: #fffbf3;
+    color: #3b2418;
+    font: 600 11px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.header-tool:hover,
+.header-tool.is-active {
+    background: #922d1f;
+    border-color: #922d1f;
+    color: #fff;
+}
+
+.header-tool.icon-tool {
+    font-size: 17px;
+}
+
+.favorite-count {
+    margin-left: 3px;
+    font-size: 10px;
+}
+
+.header-search-panel,
+.favorite-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 20px;
+    z-index: 1100;
+    width: min(340px, calc(100vw - 32px));
+    padding: 14px;
+    background: #fffbf3;
+    border: 1px solid #c9a86a;
+    box-shadow: 0 8px 24px #3b241822;
+}
+
+.header-search-panel.is-open,
+.favorite-panel.is-open {
+    display: block;
+}
+
+.header-search-form {
+    display: flex;
+    gap: 7px;
+}
+
+.header-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid #c9a86a;
+    background: #fff;
+}
+
+.header-search-form button {
+    padding: 8px 12px;
+    border: 0;
+    background: #922d1f;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.header-search-result,
+.favorite-panel p {
+    margin: 9px 0 0;
+    color: #6b4a33;
+    font-size: .8rem;
+}
+
+.favorite-panel h3 {
+    margin: 0 0 8px;
+    color: #922d1f;
+    font-size: .95rem;
+}
+
+.favorite-panel ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.favorite-panel li {
+    margin: 4px 0;
+    font-size: .82rem;
+}
+
+.search-highlight {
+    outline: 3px solid #e3a33b;
+    outline-offset: 4px;
+}
+
+
+/* FOOTER: EXACT TWO-COLUMN WIREFRAME ARRANGEMENT */
+
+.home-footer {
+    width: 100%;
+    padding: 0;
+    background: #3b2116;
+    color: #f5e9d3;
+    border-top: none;
+}
+
+.home-footer-grid {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 52.5% 47.5%;
+    gap: 0;
+    align-items: stretch;
+}
+
+.home-footer-grid > div:first-child {
+    padding: 55px 7.5%;
+    border-right: 4px solid #8a653d;
+}
+
+.home-footer-grid > div:last-child {
+    padding: 55px 8%;
+}
+
+.home-footer h2 {
+    margin: 0 0 25px;
+    color: #e7a536;
+    font-family: Georgia, serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.home-footer p {
+    margin: 0;
+    color: #f5e9d3;
+    font-family: Arial, sans-serif;
+    font-size: 1.15rem;
+}
+
+.home-footer-social {
+    display: flex;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.home-footer-social a {
+    width: 77px;
+    height: 77px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 3px solid #c9a45e;
+    border-radius: 12px;
+    color: #f5e9d3;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+    transition: .2s ease;
+}
+
+.home-footer-social a:hover {
+    background: #e7a536;
+    color: #3b2116;
+}
+
+.home-footer-form {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    margin-top: 0;
+}
+
+.home-footer-form input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    height: 83px;
+    box-sizing: border-box;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 12px;
+    background: #fffcf6;
+    color: #3b2116;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+}
+
+.home-footer-form input::placeholder {
+    color: #aaa;
+}
+
+.home-footer-form button {
+    min-width: 162px;
+    height: 83px;
+    padding: 0 30px;
+    border: 0;
+    border-radius: 12px;
+    background: #e7a536;
+    color: #3b2116;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.home-footer-form button:hover {
+    background: #f4bc55;
+}
+
+.home-footer-status {
+    margin-top: 22px !important;
+    color: #f5e9d3 !important;
+    font-size: 1rem !important;
+}
+
+.home-footer-bottom {
+    display: none;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .navbar {
+        grid-template-columns: auto 1fr;
+    }
+
+    .navbar .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .header-tools {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .home-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-footer-grid > div:first-child {
+        border-right: 0;
+        border-bottom: 3px solid #8a653d;
+        padding: 35px 7%;
+    }
+
+    .home-footer-grid > div:last-child {
+        padding: 35px 7%;
+    }
+
+    .home-footer h2 {
+        font-size: 1.7rem;
+    }
+
+    .home-footer p {
+        font-size: 1rem;
+    }
+
+    .home-footer-social a {
+        width: 52px;
+        height: 52px;
+        font-size: 1.5rem;
+    }
+
+    .home-footer-form {
+        gap: 8px;
+    }
+
+    .home-footer-form input {
+        height: 55px;
+        padding: 0 12px;
+        font-size: .9rem;
+    }
+
+    .home-footer-form button {
+        min-width: 85px;
+        height: 55px;
+        padding: 0 12px;
+        font-size: .85rem;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .home-blog {
+        padding: 32px 5%;
+    }
+
+    .home-blog-grid {
+        gap: 10px;
+    }
+
+    .home-blog-card {
+        padding: 5px 5px 9px;
+    }
+
+    .home-blog-card h3 {
+        font-size: .76rem;
+    }
+
+    .home-blog-card p {
+        font-size: .68rem;
+    }
+
+    .navbar {
+        gap: 8px;
+    }
+
+    .header-tools {
+        gap: 4px;
+    }
+
+    .header-tool {
+        min-width: 28px;
+        height: 29px;
+        padding: 0 5px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 460px) {
+
+    .home-blog-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .home-blog-card {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        column-gap: 10px;
+        align-items: start;
+    }
+
+    .home-blog-card img {
+        grid-row: span 3;
+        aspect-ratio: 1 / 1;
+        height: 112px;
+    }
+
+    .home-blog-card .blog-tag {
+        margin-top: 2px;
+        justify-self: start;
+    }
+}
+
 </style>
-<link rel="stylesheet" type="text/css" href="style.css">
 </head>
+
 <body>
+
+<!-- NAVIGATION BAR -->
+
 <nav class="navbar">
 
     <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
+
     <ul class="nav-links">
         <li><a href="index.html">HOME</a></li>
         <li><a href="about.html">ABOUT</a></li>
         <li><a href="bag.html">BAGS</a></li>
         <li><a href="region.html">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
-        <li><a href="admin.html">ADMIN</a></li>
     </ul>
+
+    <!-- UPPER-RIGHT HEADER FEATURES -->
+
+    <div class="header-tools" aria-label="Homepage tools">
+
+        <button class="header-tool icon-tool"
+            id="openSearch"
+            type="button"
+            aria-label="Open search"
+            title="Search">⌕</button>
+
+        <button class="header-tool icon-tool"
+            id="openFavorites"
+            type="button"
+            aria-label="View saved bags"
+            title="Saved bags">
+            ♡<span class="favorite-count" id="favoriteCount">0</span>
+        </button>
+
+        <button class="header-tool is-active"
+            id="languageEN"
+            type="button"
+            aria-pressed="true">EN</button>
+
+        <button class="header-tool"
+            id="languageFIL"
+            type="button"
+            aria-pressed="false">FIL</button>
+
+    </div>
+
+    <!-- SEARCH PANEL -->
+
+    <div class="header-search-panel" id="headerSearchPanel">
+
+        <form class="header-search-form" id="headerSearchForm">
+
+            <input
+                id="homepageSearch"
+                type="search"
+                placeholder="Search bags, regions, and stories..."
+                aria-label="Search homepage">
+
+            <button type="submit">SEARCH</button>
+
+        </form>
+
+        <p class="header-search-result" id="searchResult" aria-live="polite">
+            Search the homepage content.
+        </p>
+
+    </div>
+
+    <!-- FAVORITES PANEL -->
+
+    <div class="favorite-panel" id="favoritePanel">
+
+        <h3>YOUR SAVED BAGS</h3>
+
+        <div id="favoriteList">
+            <p>No saved bags yet. Tap a heart on a featured bag to save it.</p>
+        </div>
+
+    </div>
+
 </nav>
 
+
+<!-- HERO SECTION -->
+
 <section class="section_top" id="home">
+
     <div class="hero-copy">
+
         <h1>Our Weave, Our Story</h1>
-        <p class="tagline">Handwoven stories from ten Philippine regions. </p>
-        <p class="tagline">Celebrating local products, arts, and Filipino craftsmanship.</p>
+
+        <p class="tagline">
+            Handwoven stories from ten Philippine regions.
+        </p>
+
+        <p class="tagline">
+            Celebrating local products, arts, and Filipino craftsmanship.
+        </p>
+
     </div>
+
 </section>
 
+
+<!-- FEATURED BAGS -->
+
 <section class="section_bags" id="bag">
+
     <h2>FEATURED BAGS</h2>
 
     <div class="bag-grid">
+
         <article class="bag-card">
+
             <div class="bag-photo">
-                <img src="images/bag-ilocano-inabel-cutout.png" alt="Black and white plaid Inabel tote bag with leather straps" loading="lazy">
+                <img src="images/bag-ilocano-inabel-cutout.png"
+                    alt="Black and white plaid Inabel tote bag with leather straps"
+                    loading="lazy">
             </div>
+
             <h3>Ilocano Inabel</h3>
-            <p class="bag-desc">Crisp plaid handwoven on traditional wooden looms.</p>
+
+            <p class="bag-desc">
+                Crisp plaid handwoven on traditional wooden looms.
+            </p>
+
             <div class="bag-meta">
+
                 <span class="bag-region">Ilocos Norte</span>
-                <button class="heart" type="button" aria-label="Save Ilocano Inabel" aria-pressed="false">&#9825;</button>
+
+                <button class="heart"
+                    type="button"
+                    aria-label="Save Ilocano Inabel"
+                    aria-pressed="false">&#9825;</button>
+
             </div>
+
         </article>
 
+
         <article class="bag-card">
+
             <div class="bag-photo">
-                <img src="images/bag-igorot-weave-cutout.png" onerror="this.onerror=null; this.src='images/bag-igorot-weave.webp';" alt="Green striped handwoven Igorot bag" loading="lazy">
+                <img src="images/bag-igorot-weave-cutout.png"
+                    onerror="this.onerror=null; this.src='images/bag-igorot-weave.webp';"
+                    alt="Green striped handwoven Igorot bag"
+                    loading="lazy">
             </div>
+
             <h3>Igorot Weaving Traditions</h3>
-            <p class="bag-desc">Bold mountain stripes carried from the Cordillera highlands.</p>
+
+            <p class="bag-desc">
+                Bold mountain stripes carried from the Cordillera highlands.
+            </p>
+
             <div class="bag-meta">
+
                 <span class="bag-region">Cordillera</span>
-                <button class="heart" type="button" aria-label="Save Igorot weave bag" aria-pressed="false">&#9825;</button>
+
+                <button class="heart"
+                    type="button"
+                    aria-label="Save Igorot weave bag"
+                    aria-pressed="false">&#9825;</button>
+
             </div>
+
         </article>
 
+
         <article class="bag-card">
+
             <div class="bag-photo">
-                <img src="images/bag-bicolano-abaca-cutout.png" alt="Red striped abaca handbag with wooden bead handles" loading="lazy">
+                <img src="images/bag-bicolano-abaca-cutout.png"
+                    alt="Red striped abaca handbag with wooden bead handles"
+                    loading="lazy">
             </div>
+
             <h3>Bicolano Abaca</h3>
-            <p class="bag-desc">Sturdy abaca fiber with hand-strung wooden bead handles.</p>
+
+            <p class="bag-desc">
+                Sturdy abaca fiber with hand-strung wooden bead handles.
+            </p>
+
             <div class="bag-meta">
+
                 <span class="bag-region">Bicol</span>
-                <button class="heart" type="button" aria-label="Save Bicolano abaca bag" aria-pressed="false">&#9825;</button>
+
+                <button class="heart"
+                    type="button"
+                    aria-label="Save Bicolano abaca bag"
+                    aria-pressed="false">&#9825;</button>
+
             </div>
+
         </article>
+
     </div>
 
     <a class="btn btn-outline" href="bag.html">SEE ALL BAGS</a>
+
 </section>
 
+
+<!-- 10 WEAVING REGIONS -->
+
 <section class="split-section" id="region">
+
     <div class="split-text">
+
         <h2>10 WEAVING REGIONS</h2>
+
         <ul class="region-chips">
+
             <li><button type="button" class="chip is-active" data-pin="ilocos">Ilocos Norte</button></li>
             <li><button type="button" class="chip" data-pin="cordillera">Cordillera</button></li>
             <li><button type="button" class="chip" data-pin="bicol">Bicol</button></li>
@@ -92,47 +731,410 @@ body {
             <li><button type="button" class="chip" data-pin="cotabato">South Cotabato</button></li>
             <li><button type="button" class="chip" data-pin="basilan">Basilan</button></li>
             <li><button type="button" class="chip" data-pin="maguindanao">Maguindanao</button></li>
+
         </ul>
+
         <a class="btn btn-solid" href="region.html">EXPLORE REGIONS</a>
+
     </div>
 
     <div class="split-media">
-        <img id="regionMap" class="ph-map" src="images/map/ilocos.png" alt="Map of the Philippines with Ilocos Norte pinned">
+
+        <img id="regionMap"
+            class="ph-map"
+            src="images/map/ilocos.png"
+            alt="Map of the Philippines with Ilocos Norte pinned">
+
     </div>
+
 </section>
+
+
+<!-- ABOUT HABINATIN -->
 
 <section class="split-section about-section" id="about">
+
     <div class="split-text about-text">
+
         <h2>ABOUT HABINATIN</h2>
-        <p>HabiNatin is a promotion site that showcases the local weavers and tells their story, while highlighting the skill they have in making bags made from weaving. This project aims to promote the traditional Filipino craftsmanship by showcasing the locally made products made from weaving.</p>
-        <p>This is targeted towards Filipino locals, tourists and people who are interested in traditional crafts. The intention of this site is to tell people about these products and the people who make them in order to raise awareness and appreciation for Filipino weaving.</p>
+
+        <p>
+            HabiNatin is a promotion site that showcases the local weavers and tells their story, while highlighting the skill they have in making bags made from weaving. This project aims to promote the traditional Filipino craftsmanship by showcasing the locally made products made from weaving.
+        </p>
+
+        <p>
+            This is targeted towards Filipino locals, tourists and people who are interested in traditional crafts. The intention of this site is to tell people about these products and the people who make them in order to raise awareness and appreciation for Filipino weaving.
+        </p>
+
         <a class="btn btn-outline" href="about.html">READ MORE</a>
+
     </div>
+
 </section>
 
+
+<!-- FROM THE BLOG -->
+
+<section class="home-blog" id="home-blog" aria-labelledby="home-blog-title">
+
+    <div class="home-blog-heading">
+
+        <h2 id="home-blog-title">FROM THE BLOG</h2>
+
+        <div class="blog-gold-line" aria-hidden="true"></div>
+
+    </div>
+
+
+    <div class="home-blog-grid">
+
+        <a class="home-blog-card" href="blog.html#journal">
+
+            <img
+                src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Traditional woven textile pattern"
+                loading="lazy">
+
+            <span class="blog-tag">WEAVING</span>
+
+            <h3>The quiet strength of an Abel Iloko loom</h3>
+
+            <p>
+                Discover the careful hands and local materials that help keep weaving traditions alive.
+            </p>
+
+        </a>
+
+
+        <a class="home-blog-card" href="blog.html#journal">
+
+            <img
+                src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Handbag in warm natural tones"
+                loading="lazy">
+
+            <span class="blog-tag">BAG GUIDE</span>
+
+            <h3>What makes a good everyday bag?</h3>
+
+            <p>
+                Explore the form, weight, and thoughtful details behind a useful everyday carry-all.
+            </p>
+
+        </a>
+
+
+        <a class="home-blog-card" href="blog.html#journal">
+
+            <img
+                src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Structured handbag with a simple silhouette"
+                loading="lazy">
+
+            <span class="blog-tag">BAG EDIT</span>
+
+            <h3>The shape of a good carry bag</h3>
+
+            <p>
+                See how a considered silhouette can follow the way you move every day.
+            </p>
+
+        </a>
+
+    </div>
+
+    <div class="home-blog-more">
+        <a href="blog.html">SEE ALL BLOG POSTS</a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER: FOLLOWING YOUR PROVIDED WIREFRAME -->
+
+<footer class="home-footer">
+
+    <div class="home-footer-grid">
+
+        <!-- LEFT COLUMN: HABINATIN BRAND -->
+
+        <div class="footer-brand">
+
+            <h2>HABINATIN</h2>
+
+            <p>
+                Handwoven stories from ten Philippine regions.
+            </p>
+
+            <div class="home-footer-social" aria-label="Social media">
+
+                <a href="#" aria-label="Facebook">f</a>
+
+                <a href="#" aria-label="Instagram">◎</a>
+
+                <a href="#" aria-label="YouTube">▻</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN: CONTACT US -->
+
+        <div class="footer-contact">
+
+            <h2>CONTACT US</h2>
+
+            <form class="home-footer-form" id="contactForm">
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="Your email"
+                    aria-label="Your email"
+                    required>
+
+                <button type="submit">SEND</button>
+
+            </form>
+
+            <p class="home-footer-status"
+                id="contactStatus"
+                aria-live="polite">
+                Ask about a bag or a weaver.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
 <script>
-    // region map switch
+
+    // REGION MAP SWITCH
+
     var regionMap = document.getElementById('regionMap');
+
     document.querySelectorAll('.chip').forEach(function (chip) {
-        // map switch
+
         new Image().src = 'images/map/' + chip.dataset.pin + '.png';
+
         chip.addEventListener('click', function () {
+
             var key = chip.dataset.pin;
+
             document.querySelectorAll('.chip').forEach(function (el) {
                 el.classList.toggle('is-active', el === chip);
             });
+
             regionMap.src = 'images/map/' + key + '.png';
-            regionMap.alt = 'Map of the Philippines with ' + chip.textContent + ' pinned';
+
+            regionMap.alt = 'Map of the Philippines with ' +
+                chip.textContent + ' pinned';
+
         });
+
     });
-    // heart button
+
+
+    // FEATURED BAG HEART BUTTONS
+
     document.querySelectorAll('.heart').forEach(function (btn) {
+
         btn.addEventListener('click', function () {
+
             var on = btn.getAttribute('aria-pressed') !== 'true';
+
             btn.setAttribute('aria-pressed', on);
+
             btn.innerHTML = on ? '&#9829;' : '&#9825;';
+
         });
+
     });
+
+
+    // HEADER SEARCH PANEL
+
+    var searchPanel = document.getElementById('headerSearchPanel');
+
+    var favoritesPanel = document.getElementById('favoritePanel');
+
+    document.getElementById('openSearch').addEventListener('click', function () {
+
+        searchPanel.classList.toggle('is-open');
+
+        favoritesPanel.classList.remove('is-open');
+
+        if (searchPanel.classList.contains('is-open')) {
+            document.getElementById('homepageSearch').focus();
+        }
+
+    });
+
+
+    // SEARCH HOMEPAGE CONTENT
+
+    document.getElementById('headerSearchForm').addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        var term = document.getElementById('homepageSearch').value.trim().toLowerCase();
+
+        var result = document.getElementById('searchResult');
+
+        document.querySelectorAll('.search-highlight').forEach(function (el) {
+            el.classList.remove('search-highlight');
+        });
+
+        if (!term) {
+
+            result.textContent = 'Please enter a word to search.';
+
+            return;
+
+        }
+
+        var sections = Array.from(document.querySelectorAll(
+            '.section_top, .section_bags, .split-section, .home-blog'
+        ));
+
+        var match = sections.find(function (section) {
+            return section.textContent.toLowerCase().includes(term);
+        });
+
+        if (match) {
+
+            match.classList.add('search-highlight');
+
+            match.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            result.textContent = 'Found a match on this page.';
+
+        } else {
+
+            result.textContent = 'No matching content found on this page.';
+
+        }
+
+    });
+
+
+    // FAVORITES PANEL
+
+    function updateFavoritePanel() {
+
+        var saved = [];
+
+        document.querySelectorAll('.bag-card').forEach(function (card) {
+
+            var heart = card.querySelector('.heart');
+
+            if (heart && heart.getAttribute('aria-pressed') === 'true') {
+
+                saved.push(card.querySelector('h3').textContent);
+
+            }
+
+        });
+
+        document.getElementById('favoriteCount').textContent = saved.length;
+
+        var list = document.getElementById('favoriteList');
+
+        list.innerHTML = '';
+
+        if (!saved.length) {
+
+            list.innerHTML =
+                '<p>No saved bags yet. Tap a heart on a featured bag to save it.</p>';
+
+            return;
+
+        }
+
+        var ul = document.createElement('ul');
+
+        saved.forEach(function (name) {
+
+            var li = document.createElement('li');
+
+            li.textContent = name;
+
+            ul.appendChild(li);
+
+        });
+
+        list.appendChild(ul);
+
+    }
+
+
+    document.getElementById('openFavorites').addEventListener('click', function () {
+
+        favoritesPanel.classList.toggle('is-open');
+
+        searchPanel.classList.remove('is-open');
+
+        updateFavoritePanel();
+
+    });
+
+
+    document.querySelectorAll('.heart').forEach(function (heart) {
+
+        heart.addEventListener('click', updateFavoritePanel);
+
+    });
+
+
+    // EN / FIL HEADER SELECTOR
+
+    document.getElementById('languageEN').addEventListener('click', function () {
+
+        document.getElementById('languageEN').classList.add('is-active');
+
+        document.getElementById('languageFIL').classList.remove('is-active');
+
+        document.getElementById('languageEN').setAttribute('aria-pressed', 'true');
+
+        document.getElementById('languageFIL').setAttribute('aria-pressed', 'false');
+
+    });
+
+
+    document.getElementById('languageFIL').addEventListener('click', function () {
+
+        document.getElementById('languageFIL').classList.add('is-active');
+
+        document.getElementById('languageEN').classList.remove('is-active');
+
+        document.getElementById('languageFIL').setAttribute('aria-pressed', 'true');
+
+        document.getElementById('languageEN').setAttribute('aria-pressed', 'false');
+
+    });
+
+
+    // CONTACT FORM
+    // Front-end confirmation only. No email service is connected.
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        document.getElementById('contactStatus').textContent =
+            'Thank you! Your email address has been entered.';
+
+        document.getElementById('contactForm').reset();
+
+    });
+
 </script>
 
 </body>
