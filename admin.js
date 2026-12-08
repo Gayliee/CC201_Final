@@ -2,19 +2,16 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 /* ================= SAMPLE DATA =================
    Edit, add or remove items here. Each bag needs: name, region, material, status ("Published" or "Draft"), saves. */
-const bags=[
-  {name:"Banig Tote",region:"Basey, Samar",material:"Tikog grass",status:"Published",saves:214},
-  {name:"Abaca Sling Bag",region:"Bicol",material:"Abaca",status:"Published",saves:168},
-  {name:"T'nalak Clutch",region:"South Cotabato",material:"Abaca, T'boli weave",status:"Published",saves:302},
-  {name:"Inabel Shoulder Bag",region:"Ilocos",material:"Cotton, Inabel weave",status:"Draft",saves:95},
-  {name:"Buri Market Bayong",region:"Quezon",material:"Buri palm",status:"Published",saves:141},
-  {name:"Yakan Weave Pouch",region:"Basilan",material:"Cotton, Yakan weave",status:"Published",saves:122},
-  {name:"Pandan Bayong",region:"Bohol",material:"Pandan leaves",status:"Draft",saves:58},
-  {name:"Rattan Round Bag",region:"Pampanga",material:"Rattan",status:"Published",saves:176},
-  {name:"Piña Evening Purse",region:"Aklan",material:"Piña fiber",status:"Draft",saves:73},
-  {name:"Sinamay Beach Tote",region:"Albay",material:"Sinamay",status:"Published",saves:110},
-  {name:"Kalinga Woven Backpack",region:"Kalinga",material:"Cotton, Kalinga weave",status:"Published",saves:89},
+const STORAGE_KEY = "habinatin_bags";
+
+const defaultBags = [
+  { id: "ilocano-inabel", name: "Ilocano Inabel", region: "Ilocos Norte", material: "Cotton, Inabel weave", desc: "Crisp plaid handwoven on traditional wooden looms.", img: "images/bag-ilocano-inabel-cutout.png", status: "Published", saves: 95 },
+  { id: "igorot-weave", name: "Igorot Weaving Traditions", region: "Cordillera", material: "Cotton, Igorot weave", desc: "Bold mountain stripes carried from the Cordillera highlands.", img: "images/bag-igorot-weave-cutout.png", status: "Published", saves: 89 },
+  { id: "bicolano-abaca", name: "Bicolano Abaca", region: "Bicol", material: "Abaca fiber", desc: "Sturdy abaca fiber with hand-strung wooden bead handles.", img: "images/bag-bicolano-abaca-cutout.png", status: "Published", saves: 168 },
+  { id: "samar-tikog", name: "Banig Tote", region: "Samar", material: "Tikog grass", desc: "Handwoven tikog grass tote from Basey.", img: "images/bag-samar-tikog.png", status: "Published", saves: 214 },
+  { id: "tnalak-clutch", name: "T'nalak Clutch", region: "South Cotabato", material: "Abaca, T'boli weave", desc: "Traditional dream-woven T'nalak clutch.", img: "images/bag-southcotabato-t'nalak.png", status: "Published", saves: 302 }
 ];
+
 const inquiries=[
   {name:"Maria Santos",msg:"Do you ship the Banig Tote to Cebu?",status:"New"},
   {name:"James Cole",msg:"Can I visit the T'nalak weavers in Lake Sebu?",status:"New"},
