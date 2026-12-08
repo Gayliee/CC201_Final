@@ -11,6 +11,7 @@ const defaultBags = [
   { id: "samar-tikog", name: "Banig Tote", region: "Samar", material: "Tikog grass", desc: "Handwoven tikog grass tote from Basey.", img: "images/bag-samar-tikog.png", status: "Published", saves: 214 },
   { id: "tnalak-clutch", name: "T'nalak Clutch", region: "South Cotabato", material: "Abaca, T'boli weave", desc: "Traditional dream-woven T'nalak clutch.", img: "images/bag-southcotabato-t'nalak.png", status: "Published", saves: 302 }
 ];
+const bags = defaultBags.map(b => ({ ...b }));   // the working list the tables show and edit
 
 const inquiries=[
   {name:"Maria Santos",msg:"Do you ship the Banig Tote to Cebu?",status:"New"},
@@ -20,6 +21,16 @@ const inquiries=[
   {name:"Liza Cruz",msg:"Is the Inabel bag available in blue?",status:"Closed"},
   {name:"Paolo Dizon",msg:"Partnership with our souvenir shop",status:"New"},
 ];
+/* Inquiries sent from the bag popup on bag.html are kept in this browser under this key.
+   They are listed first; status changes and deletes on them are saved back. */
+const INQUIRY_KEY="habinatin-inquiries";
+const INQ_TYPES={buy:"Wants to buy",custom:"Custom/bulk order",shipping:"Shipping question",story:"About the weaver/story"};
+function loadSentInquiries(){try{return JSON.parse(localStorage.getItem(INQUIRY_KEY))||[]}catch(e){return []}}
+function saveSentInquiries(){try{localStorage.setItem(INQUIRY_KEY,JSON.stringify(inquiries.filter(q=>q.sent).map(q=>q.sent)))}catch(e){}}
+loadSentInquiries().reverse().forEach(s=>inquiries.unshift({
+  name:s.name,status:s.status||"New",sent:s,
+  msg:`${s.bag} · ${INQ_TYPES[s.type]||s.type} · qty ${s.qty}${s.message?" · "+s.message:""} · ${s.email}`
+}));
 const posts=[
   {title:"Meet the Banig Weavers of Basey",date:"Dec 2, 2026"},
   {title:"From Abaca Plant to Bag: How It Is Made",date:"Nov 24, 2026"},
@@ -69,7 +80,8 @@ function renderInquiries(){
       <div class="circle">${esc(initials(q.name))}</div>
       <div class="txt"><b>${esc(q.name)}</b><small>${esc(q.msg)}</small></div>
       <select data-inq="${i}" aria-label="Status for ${esc(q.name)}">${STATUSES.map(s=>`<option${s===q.status?" selected":""}>${s}</option>`).join("")}</select>
-    </div>`).join("");
+      <button class="btn sm" data-del-inq="${i}" aria-label="Delete inquiry from ${esc(q.name)}">Delete</button>
+    </div>`).join("")||`<p class="empty">No inquiries yet.</p>`;
 }
 function renderPosts(){
   $("postList").innerHTML=posts.map((p,i)=>`<div class="row">
@@ -151,6 +163,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.edit){bagForm(+t.dataset.edit);return}
   if(t.dataset.del){const i=+t.dataset.del;
     openModal("Delete Bag?",`<p>Remove <b>${esc(bags[i].name)}</b> from the catalogue? This cannot be undone.</p>`,"Delete",()=>{bags.splice(i,1);render();toast("Bag deleted")});return}
+  if(t.dataset.delInq){const i=+t.dataset.delInq;
+    openModal("Delete Inquiry?",`<p>Delete the inquiry from <b>${esc(inquiries[i].name)}</b>? This cannot be undone.</p>`,"Delete",()=>{inquiries.splice(i,1);saveSentInquiries();renderInquiries();renderStats();toast("Inquiry deleted")});return}
   if(t.dataset.post){postForm(+t.dataset.post);return}
   if(t.dataset.add==="region"){openModal("Add Region",field("Region name","region"),"Add",f=>toast(`Region "${f.region.value.trim()}" added (link it to a bag to list it)`));return}
   switch(t.id){
@@ -164,7 +178,7 @@ document.addEventListener("click",e=>{
 /* Inquiry status dropdowns */
 document.addEventListener("change",e=>{
   const s=e.target.closest("[data-inq]");if(!s)return;
-  inquiries[+s.dataset.inq].status=s.value;renderStats();toast(`Marked as ${s.value}`);
+  const q=inquiries[+s.dataset.inq];q.status=s.value;if(q.sent){q.sent.status=s.value;saveSentInquiries()}renderStats();toast(`Marked as ${s.value}`);
 });
 /* Header search filters the bags table as you type */
 $("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();page=1;renderBags()});
