@@ -2,6 +2,7 @@
 <html>
 
 <head>
+<meta charset="UTF-8">
 <title>HabiNatin - Region</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -14,6 +15,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 #region { flex: 1; }
 </style>
 <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="region.css">
 <link rel="stylesheet" type="text/css" href="footer.css">
 </head>
 <body>
@@ -29,9 +31,142 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     </ul>
 </nav>
 
-<section class="page-content" id="region">
-    <h2>REGION</h2>
-</section>
+<main class="region-page" id="region">
+
+    <header class="region-head">
+        <h1>THE 10 WEAVING REGIONS</h1>
+        <p>Every region weaves differently. Choose a region to see its techniques, materials, process and the culture behind its bags.</p>
+    </header>
+
+    <ul class="region-chips" id="chips"></ul>
+
+    <section class="region-panel">
+        <div class="region-main">
+            <div class="region-media">
+                <video id="rVideo" controls preload="metadata" style="display:none; width:100%; max-height:360px"></video>
+                <img id="rMap" src="images/map/ilocos.png" alt="">
+            </div>
+            <div class="region-info">
+                <span class="region-count" id="rCount"></span>
+                <h2 id="rTitle"></h2>
+                <p id="rDesc"></p>
+                <a class="btn btn-solid" id="rShop" href="bag.html"></a>
+            </div>
+        </div>
+
+        <div class="facts">
+            <div class="fact"><span>TECHNIQUE</span><div id="rTech"></div></div>
+            <div class="fact"><span>MATERIALS</span><div id="rMat"></div></div>
+            <div class="fact"><span>LOCATION</span><div id="rLoc"></div></div>
+            <div class="fact"><span>CULTURE AND TRADITION</span><div id="rCult"></div></div>
+        </div>
+    </section>
+
+        <section class="region-sub">
+        <h2>How it's made</h2>
+               <div class="steps">
+            <div class="step"><span>STEP 1</span><img id="step1" src="images/regions/ilocos/step1.jpg" alt=""><strong>Gathering materials</strong></div>
+            <div class="step"><span>STEP 2</span><img id="step2" src="images/regions/ilocos/step2.jpg" alt=""><strong>Preparing and dyeing</strong></div>
+            <div class="step"><span>STEP 3</span><img id="step3" src="images/regions/ilocos/step3.jpg" alt=""><strong>Weaving on the loom</strong></div>
+            <div class="step"><span>STEP 4</span><img id="step4" src="images/regions/ilocos/step4.jpg" alt=""><strong>Finishing the bag</strong></div>
+        </div>
+    </section>
+
+
+    <section class="region-sub">
+        <h2>Photo and video gallery</h2>
+        <div class="gallery">
+            <img id="gal1" src="images/gallery/ilocos/photo1.jpg" alt="">
+            <img id="gal2" src="images/gallery/ilocos/photo2.jpg" alt="">
+            <img id="gal3" src="images/gallery/ilocos/photo3.jpg" alt="">
+            <img id="gal4" src="images/gallery/ilocos/photo4.jpg" alt="">
+            <img id="gal5" src="images/gallery/ilocos/photo5.jpg" alt="">
+            <img id="gal6" src="images/gallery/ilocos/photo6.jpg" alt="">
+        </div>
+    </section>
+
+</main>
+
+<script>
+var REGIONS = [
+  { key: 'ilocos', video: '', name: 'Ilocos Norte', weave: 'Inabel',
+    desc: 'Inabel is the traditional handwoven cloth of the Ilocano people, made on wooden looms and known for its durable, tight weave.',
+    tech: 'Handloom weaving on a wooden pedal loom, making plaids and patterned inabel', mat: 'Cotton (Kapas)',
+    loc: 'Pinili, Paoay and Sarrat, Ilocos Norte', cult: 'Abel is the Ilocano word for weave. Master weaver Magdalena Gamayo of Pinili was named a National Living Treasure in 2012, and local weaving centers now teach young weavers to keep the craft alive.' },
+  { key: 'cordillera', video: '', name: 'Cordillera', weave: 'Igorot weaving',
+    desc: 'Igorot weaving carries bold mountain stripes and patterns tied to the communities of the Cordillera highlands.',
+    tech: 'Backstrap loom weaving, including the pinilian supplementary weft patterns of Kalinga', mat: 'Cotton (Kapas) and natural plant dyes',
+    loc: 'Kalinga, Ifugao, Mountain Province and Benguet', cult: 'Woven patterns carry meaning. Some show a weavers village or family, some show rank, and Ifugao designs can stand for gods. Textiles are also made as gifts for weddings and as burial cloth.' },
+  { key: 'bicol', video: '', name: 'Bicol', weave: 'Abaca weaving',
+    desc: 'Bicol weavers work sturdy abaca fiber into bags, often finished with hand-strung wooden bead handles.',
+    tech: 'Abaca handloom weaving, with embroidery and crocheting added to bags', mat: 'Abaca, sometimes with bangkuan grass',
+    loc: 'Albay (Malilipot, Daraga) and Camarines Sur (Baao, Buhi)', cult: 'Bicol is one of the main abaca-growing regions, and weaving gives many women a livelihood. Bicol motifs are usually simpler than those of the northern communities.' },
+  { key: 'samar', video: '', name: 'Samar', weave: 'Banig (Basey)',
+    desc: 'Basey, a town in Samar, is known as the Banig Capital of the Philippines. Its weavers, mostly women, turn tikog reed into colorful mats and now into bags and accessories.',
+    tech: 'Hand mat weaving with dyed tikog strips, plus mat embroidery', mat: 'Tikog (sedge reed grass), sometimes buri leaves',
+    loc: 'Basey, Western Samar', cult: 'Mat weaving here is older than the Spanish era and is passed from mothers to daughters. After Typhoon Yolanda in 2013, banig helped many families rebuild their livelihoods.' },
+  { key: 'bohol', video: '', name: 'Bohol', weave: 'Saguran (raffia weaving)',
+    desc: 'Saguran is the last textile weaving tradition still practiced on Bohol. Weavers make cloth, bags, placemats and table runners from the fiber of the buri palm, called raffia.',
+    tech: 'Loom weaving of raffia fiber; bamboo strips are also woven into bags', mat: 'Buri palm fiber (raffia), sometimes mixed with cotton and other fibers',
+    loc: 'Inabanga and Tubigon, northwest Bohol', cult: 'Loom weaving has been a major home industry in Inabanga since Spanish times, mostly done by women. Today local designers are turning saguran into modern fashion.' },
+  { key: 'aklan', video: '', name: 'Aklan', weave: 'Piña handloom weaving',
+    desc: 'Aklan weavers make fine, lightweight cloth from pineapple leaf fiber. The craft was added to UNESCO list of Intangible Cultural Heritage in December 2023.',
+    tech: 'Fibers are hand-prepared and knotted, then woven on a handloom', mat: 'Piña fiber from pinya Bisaya pineapple leaves, sometimes with silk or abaca',
+    loc: 'Kalibo, Aklan', cult: 'Skills are passed down within families, mostly through women. Piña cloth was used for the barong worn by leaders at the 1996 APEC summit, and Kalibo holds an annual Piña and Fiber Festival.' },
+  { key: 'iloilo', video: '', name: 'Iloilo', weave: 'Hablon',
+    desc: 'Hablon is the Hiligaynon word for both the weaving and the finished cloth. Iloilo was once a major textile center, and Miag-ao is now its main weaving town.',
+    tech: 'Handloom weaving on a wooden loom (terol), making patadyong, shawls and table runners', mat: 'Cotton, with abaca, piña or silk',
+    loc: 'Miag-ao, Iloilo', cult: 'Weaving faded in the late 1800s when sugar became more profitable. Cooperatives and local programs revived it, and hablon is used for the UP sablay.' },
+  { key: 'cotabato', video: '', name: 'South Cotabato', weave: "T'nalak (T'boli)",
+    desc: "T'nalak is the sacred woven cloth of the T'boli people of South Cotabato.",
+    tech: "Abaca ikat: resist-dyed threads woven on a backstrap loom", mat: 'Abaca fiber, natural dyes',
+    loc: 'Lake Sebu, South Cotabato', cult: "Women called dreamweavers get their patterns from dreams, in which the spirit Fu Dalu guides them. Lang Dulay was named a National Living Treasure, and South Cotabato celebrates the T'nalak Festival every year." },
+    { key: 'basilan', video: '', name: 'Basilan', weave: 'Tennun (Yakan weaving)',
+    desc: 'Tennun is the Yakan word for woven cloth. Yakan women weave bold, colorful geometric patterns that are known across the Philippines.',
+    tech: 'Backstrap loom weaving; the weaver counts and groups threads to form the pattern', mat: 'Mainly cotton, with some pineapple fiber and silk',
+    loc: 'Lamitan and other towns, Basilan', cult: 'Patterns draw on nature, such as fish, crab and bamboo, and on Islamic geometry. Master weaver Ambalang Ausalin was named a National Living Treasure for preserving the craft.' },
+  { key: 'maguindanao', video: '', name: 'Maguindanao', weave: 'Inaul',
+    desc: 'Inaul means woven in Maguindanaon. It is the traditional cloth of the Maguindanaon people, most often made into the malong, a tube-shaped wraparound.',
+    tech: 'Handloom weaving with geometric patterns; the wave-like binaludan is among the hardest', mat: 'Cotton thread (tanor), rayon and silk',
+    loc: 'Buluan and nearby towns, Maguindanao', cult: 'Inaul was once worn mainly by royal families and is seen as a mark of dignity. The Inaul Festival in Buluan celebrates it, with weaving contests and parades.' }
+];
+
+
+var chipList = document.getElementById('chips');
+function show(i) {
+  var r = REGIONS[i];
+  document.querySelectorAll('.chip').forEach(function (c, n) { c.classList.toggle('is-active', n === i); });
+  var v = document.getElementById('rVideo'), m = document.getElementById('rMap');
+  if (r.video) { v.src = r.video; v.style.display = 'block'; m.style.display = 'none'; }
+  else { v.removeAttribute('src'); v.load(); v.style.display = 'none'; m.style.display = 'block'; }
+  m.src = 'images/map/' + r.key + '.png';
+  document.getElementById('rMap').alt = 'Map of the Philippines with ' + r.name + ' pinned';
+  document.getElementById('rCount').textContent = 'REGION ' + (i + 1) + ' OF ' + REGIONS.length;
+  document.getElementById('rTitle').textContent = r.name + ' \u2014 ' + r.weave;
+  document.getElementById('rDesc').textContent = r.desc;
+  document.getElementById('rTech').textContent = r.tech;
+  document.getElementById('rMat').textContent = r.mat;
+  document.getElementById('rLoc').textContent = r.loc;
+  document.getElementById('rCult').textContent = r.cult;
+  document.getElementById('rShop').textContent = 'SHOP BAGS FROM ' + r.name.toUpperCase();
+
+    for (var n = 1; n <= 4; n++) {
+    document.getElementById('step' + n).src = 'images/regions/' + r.key + '/step' + n + '.jpg';
+  }
+  for (var n = 1; n <= 6; n++) {
+    document.getElementById('gal' + n).src = 'images/gallery/' + r.key + '/photo' + n + '.jpg';
+  }
+
+}
+REGIONS.forEach(function (r, i) {
+  var li = document.createElement('li');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = r.name;
+  b.addEventListener('click', function () { show(i); });
+  li.appendChild(b); chipList.appendChild(li);
+});
+show(0);
+</script>
 
 <!-- ============ FEATURE: FOOTER (same on every page: brand + social links on the left, Contact Us form on the right) ============ -->
 <footer class="site-footer">
