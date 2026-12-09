@@ -43,3 +43,16 @@ footer.site-foot { margin-top: 3rem; padding: 24px; text-align: center; font-siz
 .credits { margin: 0; padding-left: 1.2rem; text-align: left; font-size: .9rem; line-height: 1.7; color: #3B2418; }
 
 .ph { text-align: center; padding: 8px; word-break: break-all; line-height: 1.4; }
+.admin-fab{
+  position:fixed; right:24px; bottom:24px; /* bottom-right corner */
+z-index:999;
+  width:56px; height:56px;                 /* circle size */
+  border-radius:50%;                       /* makes it round */
+  background:#f4a261 url("user.png") center / 26px no-repeat; /* 26px = icon size */
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:transform .15s, background-color .15s;
+}
+.admin-fab:hover{
+  background-color:#e8914a;                /* darker orange on hover */
+  transform:scale(1.08);                   /* grows slightly */
+}

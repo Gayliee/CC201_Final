@@ -141,23 +141,14 @@ body.bags-page {
     border-bottom: 2px solid var(--tan);
     background: var(--paper);
 }
-/* Same as "ABOUT HABINATIN" on the About page: Inter bold, red, thin gold underline */
 .page-head h1 {
-    font-family: "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 4rem;
-    line-height: 1.6;
-    letter-spacing: normal;
-    color: #922D1F;
-    margin: 0 0 28px;
-}
-.page-head h1::after {
-    content: "";
-    display: block;
-    width: 120px;
-    height: 2px;
-    margin: 12px auto 0;
-    background-color: #E3A33B;
+    font-family: "Fraunces", serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 7vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--maroon);
+    margin: 0;
 }
 
 /* The little woven strip under the title (made with CSS gradients, no image) */
@@ -412,16 +403,6 @@ body.bags-page {
     border-radius: 6px;
     overflow: hidden;
 }
-.product-photo .photo-soon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    padding: 12px;
-    box-sizing: border-box;
-    color: var(--muted);
-    text-align: center;
-}
 .product-photo img {
     display: block;
     width: 100%;
@@ -525,7 +506,77 @@ body.bags-page {
 .pagination button:hover { background: var(--tan-soft); }
 .pagination button[aria-current="page"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 
-/* FOOTER: styles live in footer.css, shared by every page */
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--brown);
+    color: var(--cream);
+    border-top: 4px solid var(--gold);
+}
+.footer-brand,
+.footer-contact { padding: 34px clamp(20px, 4vw, 56px) 38px; }
+.footer-brand { border-right: 2px solid rgba(201, 168, 106, 0.4); }
+
+.site-footer h2 {
+    font-family: "Fraunces", serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    margin: 0 0 10px;
+}
+.site-footer p {
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--cream);
+    margin: 0 0 18px;
+}
+
+.social { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--tan);
+    border-radius: 6px;
+    color: var(--cream);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.social a:hover { background: var(--gold); border-color: var(--gold); color: var(--brown); }
+.social svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+.social svg .fill { fill: currentColor; stroke: none; }
+
+.contact-row { display: flex; gap: 10px; max-width: 460px; }
+.contact-row input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--brown);
+    background: var(--paper);
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+.contact-row input.invalid { border-color: #e8705f; }
+.site-footer .contact-msg { margin: 10px 0 0; font-size: 0.88rem; min-height: 1.4em; }
+.site-footer .contact-msg.ok { color: #BFD58A; }
+.site-footer .contact-msg.error { color: #FFB4A6; }
 
 /* =====================================================
    SAVED BAGS DRAWER
@@ -653,6 +704,8 @@ body.bags-page {
     .filter-panel[open] summary { margin-bottom: 16px; }
     .filter-panel[open] summary::after { transform: rotate(-135deg); }
     .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer { grid-template-columns: minmax(0, 1fr); }
+    .footer-brand { border-right: 0; border-bottom: 2px solid rgba(201, 168, 106, 0.4); }
 }
 
 @media (max-width: 480px) {
@@ -667,184 +720,16 @@ body.bags-page {
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
 }
-
-/* =====================================================
-   BAG DETAILS POPUP (opened by clicking a bag card)
-   ===================================================== */
-
-/* The whole card is clickable: the name button stretches over it, the heart sits on top */
-.product { position: relative; cursor: pointer; }
-.product-open {
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
+.admin-fab{
+  position:fixed; right:24px; bottom:24px; /* bottom-right corner */
+z-index:999;
+  width:56px; height:56px;                 /* circle size */
+  border-radius:50%;                       /* makes it round */
+  background:#f4a261 url("user.png") center / 26px no-repeat; /* 26px = icon size */
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:transform .15s, background-color .15s;
 }
-.product-open::after {          /* invisible layer covering the card */
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-}
-.product-open:focus-visible { outline: none; }
-.product-open:focus-visible::after { outline: 3px solid var(--gold); outline-offset: 2px; }
-.product:hover .product-open { color: var(--maroon); }
-.heart-btn { position: relative; z-index: 1; }
-
-body.dialog-open { overflow: hidden; }
-
-.bag-dialog {
-    width: min(1020px, 94vw);
-    max-height: 92vh;
-    padding: 32px;
-    box-sizing: border-box;
-    border: 0;
-    border-top: 4px solid var(--gold);
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--brown);
-    box-shadow: 0 24px 60px rgba(59, 36, 24, 0.35);
-    overflow-y: auto;
-}
-.bag-dialog::backdrop { background: rgba(59, 36, 24, 0.6); }
-.bag-dialog h2, .bag-dialog h3, .bag-dialog p { text-align: left; }   /* the site centers paragraphs by default */
-.bag-dialog[open] { animation: dlg-in 0.22s ease-out; }
-@keyframes dlg-in { from { opacity: 0; transform: translateY(12px); } }
-
-.dlg-close { position: absolute; top: 14px; right: 14px; z-index: 2; }
-
-.dlg-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 36px;
-    align-items: start;
-}
-
-/* Main bag photo */
-.dlg-photo {
-    aspect-ratio: 1 / 1;
-    background: var(--photo);
-    border: 1px solid var(--tan);
-    border-radius: 10px;
-    overflow: hidden;
-    position: sticky;
-    top: 0;
-}
-.dlg-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dlg-photo img.cutout {
-    object-fit: contain;
-    padding: 28px;
-    box-sizing: border-box;
-    filter: drop-shadow(0 12px 14px rgba(59, 36, 24, 0.22));
-}
-
-/* Name, region + material, price */
-.dlg-name {
-    font-family: "Fraunces", serif;
-    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--maroon);
-    margin: 4px 48px 8px 0;
-}
-.dlg-meta { color: var(--muted); font-size: 1rem; margin: 0 0 14px; }
-.dlg-price {
-    font-family: "Fraunces", serif;
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: var(--brown);
-    margin: 0 0 18px;
-}
-
-/* Inquire / Save / Share */
-.dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.dlg-save { display: inline-flex; align-items: center; gap: 8px; }
-.dlg-save svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round;
-}
-.dlg-save[aria-pressed="true"] svg { fill: currentColor; }
-.dlg-share-msg { min-height: 1.3em; margin: 8px 0 10px; font-size: 0.85rem; color: var(--green); word-break: break-all; }
-
-/* Woven by / Material / Technique / Time to make */
-.dlg-facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin: 0 0 22px;
-    border: 1px solid var(--tan-soft);
-    border-radius: 10px;
-    overflow: hidden;
-    background: #fff;
-}
-.dlg-facts > div { padding: 12px 16px; }
-.dlg-facts > div:nth-child(odd) { border-right: 1px solid var(--tan-soft); }
-.dlg-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--tan-soft); }
-.dlg-facts dt {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 4px;
-}
-.dlg-facts dd { margin: 0; font-size: 0.95rem; line-height: 1.4; }
-
-.dlg-subtitle {
-    font-family: "Fraunces", serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--maroon);
-    margin: 0 0 8px;
-}
-.dlg-pattern { margin: 0; line-height: 1.65; color: var(--brown); }
-
-/* Inquiry form */
-.inquiry {
-    margin-top: 32px;
-    padding-top: 26px;
-    border-top: 1px solid var(--tan-soft);
-    scroll-margin-top: 12px;
-}
-.inquiry .dlg-subtitle { font-size: 1.45rem; margin-bottom: 16px; }
-.inq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-.inq-wide { grid-column: 1 / -1; }
-.inq-field { display: flex; flex-direction: column; gap: 6px; }
-.inq-field > span { font-weight: 600; font-size: 0.9rem; }
-.inq-field input,
-.inq-field select,
-.inq-field textarea {
-    font: inherit;
-    font-size: 0.95rem;
-    color: var(--brown);
-    background: #fff;
-    border: 1.5px solid var(--tan);
-    border-radius: 8px;
-    padding: 11px 14px;
-    width: 100%;
-    box-sizing: border-box;
-}
-.inq-field textarea { resize: vertical; min-height: 110px; }
-.inq-field input:focus,
-.inq-field select:focus,
-.inq-field textarea:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(227, 163, 59, 0.35); }
-.inq-field .invalid { border-color: #c0392b; }
-.inq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
-.inq-msg { margin: 0; font-size: 0.9rem; color: var(--muted); }
-.inq-msg.ok { color: var(--green); font-weight: 600; }
-.inq-msg.error { color: #b3261e; font-weight: 600; }
-
-@media (max-width: 760px) {
-    .bag-dialog { padding: 22px 18px; max-height: 94vh; }
-    .dlg-top { grid-template-columns: 1fr; gap: 20px; }
-    .dlg-photo { position: static; max-width: 380px; width: 100%; margin: 0 auto; }
-    .inq-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 420px) {
-    .dlg-facts { grid-template-columns: 1fr; }
-    .dlg-facts > div:nth-child(odd) { border-right: 0; }
-    .dlg-facts > div:not(:last-child) { border-bottom: 1px solid var(--tan-soft); }
-    .dlg-actions > button { flex: 1 1 100%; }
+.admin-fab:hover{
+  background-color:#e8914a;                /* darker orange on hover */
+  transform:scale(1.08);                   /* grows slightly */
 }

@@ -2,17 +2,19 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 /* ================= SAMPLE DATA =================
    Edit, add or remove items here. Each bag needs: name, region, material, status ("Published" or "Draft"), saves. */
-const STORAGE_KEY = "habinatin_bags";
-
-const defaultBags = [
-  { id: "ilocano-inabel", name: "Ilocano Inabel", region: "Ilocos Norte", material: "Cotton, Inabel weave", desc: "Crisp plaid handwoven on traditional wooden looms.", img: "images/bag-ilocano-inabel-cutout.png", status: "Published", saves: 95 },
-  { id: "igorot-weave", name: "Igorot Weaving Traditions", region: "Cordillera", material: "Cotton, Igorot weave", desc: "Bold mountain stripes carried from the Cordillera highlands.", img: "images/bag-igorot-weave-cutout.png", status: "Published", saves: 89 },
-  { id: "bicolano-abaca", name: "Bicolano Abaca", region: "Bicol", material: "Abaca fiber", desc: "Sturdy abaca fiber with hand-strung wooden bead handles.", img: "images/bag-bicolano-abaca-cutout.png", status: "Published", saves: 168 },
-  { id: "samar-tikog", name: "Banig Tote", region: "Samar", material: "Tikog grass", desc: "Handwoven tikog grass tote from Basey.", img: "images/bag-samar-tikog.png", status: "Published", saves: 214 },
-  { id: "tnalak-clutch", name: "T'nalak Clutch", region: "South Cotabato", material: "Abaca, T'boli weave", desc: "Traditional dream-woven T'nalak clutch.", img: "images/bag-southcotabato-t'nalak.png", status: "Published", saves: 302 }
+const bags=[
+  {name:"Banig Tote",region:"Basey, Samar",material:"Tikog grass",status:"Published",saves:214},
+  {name:"Abaca Sling Bag",region:"Bicol",material:"Abaca",status:"Published",saves:168},
+  {name:"T'nalak Clutch",region:"South Cotabato",material:"Abaca, T'boli weave",status:"Published",saves:302},
+  {name:"Inabel Shoulder Bag",region:"Ilocos",material:"Cotton, Inabel weave",status:"Draft",saves:95},
+  {name:"Buri Market Bayong",region:"Quezon",material:"Buri palm",status:"Published",saves:141},
+  {name:"Yakan Weave Pouch",region:"Basilan",material:"Cotton, Yakan weave",status:"Published",saves:122},
+  {name:"Pandan Bayong",region:"Bohol",material:"Pandan leaves",status:"Draft",saves:58},
+  {name:"Rattan Round Bag",region:"Pampanga",material:"Rattan",status:"Published",saves:176},
+  {name:"Piña Evening Purse",region:"Aklan",material:"Piña fiber",status:"Draft",saves:73},
+  {name:"Sinamay Beach Tote",region:"Albay",material:"Sinamay",status:"Published",saves:110},
+  {name:"Kalinga Woven Backpack",region:"Kalinga",material:"Cotton, Kalinga weave",status:"Published",saves:89},
 ];
-const bags = defaultBags.map(b => ({ ...b }));   // the working list the tables show and edit
-
 const inquiries=[
   {name:"Maria Santos",msg:"Do you ship the Banig Tote to Cebu?",status:"New"},
   {name:"James Cole",msg:"Can I visit the T'nalak weavers in Lake Sebu?",status:"New"},
@@ -21,16 +23,6 @@ const inquiries=[
   {name:"Liza Cruz",msg:"Is the Inabel bag available in blue?",status:"Closed"},
   {name:"Paolo Dizon",msg:"Partnership with our souvenir shop",status:"New"},
 ];
-/* Inquiries sent from the bag popup on bag.html are kept in this browser under this key.
-   They are listed first; status changes and deletes on them are saved back. */
-const INQUIRY_KEY="habinatin-inquiries";
-const INQ_TYPES={buy:"Wants to buy",custom:"Custom/bulk order",shipping:"Shipping question",story:"About the weaver/story"};
-function loadSentInquiries(){try{return JSON.parse(localStorage.getItem(INQUIRY_KEY))||[]}catch(e){return []}}
-function saveSentInquiries(){try{localStorage.setItem(INQUIRY_KEY,JSON.stringify(inquiries.filter(q=>q.sent).map(q=>q.sent)))}catch(e){}}
-loadSentInquiries().reverse().forEach(s=>inquiries.unshift({
-  name:s.name,status:s.status||"New",sent:s,
-  msg:`${s.bag} · ${INQ_TYPES[s.type]||s.type} · qty ${s.qty}${s.message?" · "+s.message:""} · ${s.email}`
-}));
 const posts=[
   {title:"Meet the Banig Weavers of Basey",date:"Dec 2, 2026"},
   {title:"From Abaca Plant to Bag: How It Is Made",date:"Nov 24, 2026"},
@@ -80,8 +72,7 @@ function renderInquiries(){
       <div class="circle">${esc(initials(q.name))}</div>
       <div class="txt"><b>${esc(q.name)}</b><small>${esc(q.msg)}</small></div>
       <select data-inq="${i}" aria-label="Status for ${esc(q.name)}">${STATUSES.map(s=>`<option${s===q.status?" selected":""}>${s}</option>`).join("")}</select>
-      <button class="btn sm" data-del-inq="${i}" aria-label="Delete inquiry from ${esc(q.name)}">Delete</button>
-    </div>`).join("")||`<p class="empty">No inquiries yet.</p>`;
+    </div>`).join("");
 }
 function renderPosts(){
   $("postList").innerHTML=posts.map((p,i)=>`<div class="row">
@@ -137,7 +128,7 @@ function postForm(i){
 
 /* ================= PAGE SWITCHING (sidebar) =================
    Bags / Inquiries / Blog show the matching dashboard panel on its own. */
-const TITLES={dashboard:"Dashboard",bags:"Bags",regions:"Regions",inquiries:"Inquiries",blog:"Blog Posts"};
+const TITLES={dashboard:"Dashboard",bags:"Bags",regions:"Regions",inquiries:"Inquiries",blog:"Blog Posts",translations:"Translations",pages:"Pages"};
 function showView(v){
   document.querySelectorAll(".nav[data-view]").forEach(n=>n.classList.toggle("on",n.dataset.view===v));
   $("pageTitle").textContent=TITLES[v].toUpperCase();
@@ -163,8 +154,6 @@ document.addEventListener("click",e=>{
   if(t.dataset.edit){bagForm(+t.dataset.edit);return}
   if(t.dataset.del){const i=+t.dataset.del;
     openModal("Delete Bag?",`<p>Remove <b>${esc(bags[i].name)}</b> from the catalogue? This cannot be undone.</p>`,"Delete",()=>{bags.splice(i,1);render();toast("Bag deleted")});return}
-  if(t.dataset.delInq){const i=+t.dataset.delInq;
-    openModal("Delete Inquiry?",`<p>Delete the inquiry from <b>${esc(inquiries[i].name)}</b>? This cannot be undone.</p>`,"Delete",()=>{inquiries.splice(i,1);saveSentInquiries();renderInquiries();renderStats();toast("Inquiry deleted")});return}
   if(t.dataset.post){postForm(+t.dataset.post);return}
   if(t.dataset.add==="region"){openModal("Add Region",field("Region name","region"),"Add",f=>toast(`Region "${f.region.value.trim()}" added (link it to a bag to list it)`));return}
   switch(t.id){
@@ -178,7 +167,7 @@ document.addEventListener("click",e=>{
 /* Inquiry status dropdowns */
 document.addEventListener("change",e=>{
   const s=e.target.closest("[data-inq]");if(!s)return;
-  const q=inquiries[+s.dataset.inq];q.status=s.value;if(q.sent){q.sent.status=s.value;saveSentInquiries()}renderStats();toast(`Marked as ${s.value}`);
+  inquiries[+s.dataset.inq].status=s.value;renderStats();toast(`Marked as ${s.value}`);
 });
 /* Header search filters the bags table as you type */
 $("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();page=1;renderBags()});

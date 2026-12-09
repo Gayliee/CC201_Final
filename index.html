@@ -6,7 +6,6 @@
 <title>HabiNatin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="style.css">
-<link rel="stylesheet" type="text/css" href="footer.css">
 
 <style>
 body {
@@ -518,10 +517,10 @@ body {
     <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
 
     <ul class="nav-links">
-        <li><a href="index.html" data-i18n="navHome">HOME</a></li>
-        <li><a href="about.html" data-i18n="navAbout">ABOUT</a></li>
-        <li><a href="bag.html" data-i18n="navBags">BAGS</a></li>
-        <li><a href="region.html" data-i18n="navRegion">REGION</a></li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="bag.html">BAGS</a></li>
+        <li><a href="region.html">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
     </ul>
 
@@ -565,10 +564,9 @@ body {
                 id="homepageSearch"
                 type="search"
                 placeholder="Search bags, regions, and stories..."
-                data-i18n-placeholder="searchPlaceholder"
                 aria-label="Search homepage">
 
-            <button type="submit" data-i18n="searchBtn">SEARCH</button>
+            <button type="submit">SEARCH</button>
 
         </form>
 
@@ -582,7 +580,7 @@ body {
 
     <div class="favorite-panel" id="favoritePanel">
 
-        <h3 data-i18n="savedTitle">YOUR SAVED BAGS</h3>
+        <h3>YOUR SAVED BAGS</h3>
 
         <div id="favoriteList">
             <p>No saved bags yet. Tap a heart on a featured bag to save it.</p>
@@ -599,13 +597,13 @@ body {
 
     <div class="hero-copy">
 
-        <h1 data-i18n="heroTitle">Our Weave, Our Story</h1>
+        <h1>Our Weave, Our Story</h1>
 
-        <p class="tagline" data-i18n="tagline">
+        <p class="tagline">
             Handwoven stories from ten Philippine regions.
         </p>
 
-        <p class="tagline" data-i18n="tagline2">
+        <p class="tagline">
             Celebrating local products, arts, and Filipino craftsmanship.
         </p>
 
@@ -618,7 +616,7 @@ body {
 
 <section class="section_bags" id="bag">
 
-    <h2 data-i18n="featuredTitle">FEATURED BAGS</h2>
+    <h2>FEATURED BAGS</h2>
 
     <div class="bag-grid">
 
@@ -632,7 +630,7 @@ body {
 
             <h3>Ilocano Inabel</h3>
 
-            <p class="bag-desc" data-i18n="descInabel">
+            <p class="bag-desc">
                 Crisp plaid handwoven on traditional wooden looms.
             </p>
 
@@ -661,7 +659,7 @@ body {
 
             <h3>Igorot Weaving Traditions</h3>
 
-            <p class="bag-desc" data-i18n="descIgorot">
+            <p class="bag-desc">
                 Bold mountain stripes carried from the Cordillera highlands.
             </p>
 
@@ -689,7 +687,7 @@ body {
 
             <h3>Bicolano Abaca</h3>
 
-            <p class="bag-desc" data-i18n="descAbaca">
+            <p class="bag-desc">
                 Sturdy abaca fiber with hand-strung wooden bead handles.
             </p>
 
@@ -708,7 +706,7 @@ body {
 
     </div>
 
-    <a class="btn btn-outline" href="bag.html" data-i18n="seeAllBags">SEE ALL BAGS</a>
+    <a class="btn btn-outline" href="bag.html">SEE ALL BAGS</a>
 
 </section>
 
@@ -719,7 +717,7 @@ body {
 
     <div class="split-text">
 
-        <h2 data-i18n="regionsTitle">10 WEAVING REGIONS</h2>
+        <h2>10 WEAVING REGIONS</h2>
 
         <ul class="region-chips">
 
@@ -736,7 +734,7 @@ body {
 
         </ul>
 
-        <a class="btn btn-solid" href="region.html" data-i18n="exploreRegions">EXPLORE REGIONS</a>
+        <a class="btn btn-solid" href="region.html">EXPLORE REGIONS</a>
 
     </div>
 
@@ -758,17 +756,17 @@ body {
 
     <div class="split-text about-text">
 
-        <h2 data-i18n="aboutTitle">ABOUT HABINATIN</h2>
+        <h2>ABOUT HABINATIN</h2>
 
-        <p data-i18n="aboutP1">
+        <p>
             HabiNatin is a promotion site that showcases the local weavers and tells their story, while highlighting the skill they have in making bags made from weaving. This project aims to promote the traditional Filipino craftsmanship by showcasing the locally made products made from weaving.
         </p>
 
-        <p data-i18n="aboutP2">
+        <p>
             This is targeted towards Filipino locals, tourists and people who are interested in traditional crafts. The intention of this site is to tell people about these products and the people who make them in order to raise awareness and appreciation for Filipino weaving.
         </p>
 
-        <a class="btn btn-outline" href="about.html" data-i18n="readMore">READ MORE</a>
+        <a class="btn btn-outline" href="about.html">READ MORE</a>
 
     </div>
 
@@ -781,7 +779,7 @@ body {
 
     <div class="home-blog-heading">
 
-        <h2 id="home-blog-title" data-i18n="blogTitle">FROM THE BLOG</h2>
+        <h2 id="home-blog-title">FROM THE BLOG</h2>
 
         <div class="blog-gold-line" aria-hidden="true"></div>
 
@@ -790,60 +788,55 @@ body {
 
     <div class="home-blog-grid">
 
-        <!-- Featured stories: real news reports. Each card opens the original article.
-             Photos are the ones each outlet published with its story. -->
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://tribune.net.ph/amp/story/2026/11/05/bea-millan-windorski-showcases-filipino-heritage-in-miss-universe-2026-departure-outfit">
+        <a class="home-blog-card" href="blog.html#journal">
 
             <img
-                src="https://images.assettype.com/tribune/2026-11-05/8gt3x87h/IMG3070.jpeg?w=900&amp;auto=format&amp;q=70&amp;rect=0%2C146%2C1920%2C1080&amp;h=506&amp;fit=crop"
-                alt="Bea Millan-Windorski at her Miss Universe send-off (photo: Daily Tribune)"
-                loading="lazy" referrerpolicy="no-referrer">
+                src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Traditional woven textile pattern"
+                loading="lazy">
 
-            <span class="blog-tag" data-i18n="tagWeaving">CELEBRITY STYLE · DAILY TRIBUNE</span>
+            <span class="blog-tag">WEAVING</span>
 
-            <h3 data-i18n="post1Title">Miss Universe PH Bea Millan-Windorski carries a solihiya bag</h3>
+            <h3>The quiet strength of an Abel Iloko loom</h3>
 
-            <p data-i18n="post1Text">
-                For her Miss Universe 2026 send-off, the beauty queen paired Inabel fabric with a bag woven in the solihiya pattern.
+            <p>
+                Discover the careful hands and local materials that help keep weaving traditions alive.
             </p>
 
         </a>
 
 
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://radar.ph/elevated-bayongs-or-baskets-could-be-the-luxury-accessory-that-filipino-designers-can-truly-rule/">
+        <a class="home-blog-card" href="blog.html#journal">
 
             <img
-                src="https://radar.ph/wp-content/uploads/2026/04/Bayong.jpeg"
-                alt="Handwoven bayong bags (photo: Radar)"
-                loading="lazy" referrerpolicy="no-referrer">
+                src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Handbag in warm natural tones"
+                loading="lazy">
 
-            <span class="blog-tag" data-i18n="tagGuide">BAG TRENDS · RADAR</span>
+            <span class="blog-tag">BAG GUIDE</span>
 
-            <h3 data-i18n="post2Title">The elevated bayong is the new luxury bag</h3>
+            <h3>What makes a good everyday bag?</h3>
 
-            <p data-i18n="post2Text">
-                Filipino designers are turning buntal, abaca, wicker and solihiya weaves into stylish, high-end bags.
+            <p>
+                Explore the form, weight, and thoughtful details behind a useful everyday carry-all.
             </p>
 
         </a>
 
 
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://philstarlife.com/style/599260-adidas-woven-bayong-bags">
+        <a class="home-blog-card" href="blog.html#journal">
 
             <img
-                src="https://d2nnykqiaju69u.cloudfront.net/pslife_photos/Gretchen/649008507_1328607682633970_1962717733377634999_n.jpg"
-                alt="Adidas x Bayongciaga woven bags (photo: PhilSTAR Life)"
-                loading="lazy" referrerpolicy="no-referrer">
+                src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="Structured handbag with a simple silhouette"
+                loading="lazy">
 
-            <span class="blog-tag" data-i18n="tagEdit">COLLAB · PHILSTAR LIFE</span>
+            <span class="blog-tag">BAG EDIT</span>
 
-            <h3 data-i18n="post3Title">Adidas x Bayongciaga turn the bayong sporty</h3>
+            <h3>The shape of a good carry bag</h3>
 
-            <p data-i18n="post3Text">
-                A limited run of woven bayong bags with Adidas’ three stripes, made with the local label Bayongciaga for Women’s Month.
+            <p>
+                See how a considered silhouette can follow the way you move every day.
             </p>
 
         </a>
@@ -851,39 +844,71 @@ body {
     </div>
 
     <div class="home-blog-more">
-        <a href="blog.html" data-i18n="seeAllPosts">SEE ALL BLOG POSTS</a>
+        <a href="blog.html">SEE ALL BLOG POSTS</a>
     </div>
 
 </section>
 
 
-<!-- ============ FEATURE: FOOTER (same on every page: brand + social links on the left, Contact Us form on the right) ============ -->
-<footer class="site-footer">
-    <div class="footer-brand">
-        <h2>HABINATIN</h2>
-        <p data-footer-i18n="footerTag">Handwoven stories from ten Philippine regions.</p>
-        <ul class="social">
-            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.5 21v-7.5H16l.5-3h-3V8.8c0-.9.3-1.5 1.6-1.5h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2H8v3h2.5V21z"/></svg></a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle class="fill" cx="16.8" cy="7.2" r="0.9"/></svg></a></li>
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path class="fill" d="M10.2 9.4v5.2l4.4-2.6z"/></svg></a></li>
-        </ul>
+<!-- FOOTER: FOLLOWING YOUR PROVIDED WIREFRAME -->
+
+<footer class="home-footer">
+
+    <div class="home-footer-grid">
+
+        <!-- LEFT COLUMN: HABINATIN BRAND -->
+
+        <div class="footer-brand">
+
+            <h2>HABINATIN</h2>
+
+            <p>
+                Handwoven stories from ten Philippine regions.
+            </p>
+
+            <div class="home-footer-social" aria-label="Social media">
+
+                <a href="#" aria-label="Facebook">f</a>
+
+                <a href="#" aria-label="Instagram">◎</a>
+
+                <a href="#" aria-label="YouTube">▻</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN: CONTACT US -->
+
+        <div class="footer-contact">
+
+            <h2>CONTACT US</h2>
+
+            <form class="home-footer-form" id="contactForm">
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="Your email"
+                    aria-label="Your email"
+                    required>
+
+                <button type="submit">SEND</button>
+
+            </form>
+
+            <p class="home-footer-status"
+                id="contactStatus"
+                aria-live="polite">
+                Ask about a bag or a weaver.
+            </p>
+
+        </div>
+
     </div>
 
-    <!-- Contact form: checks the email and shows a message under the box (footer.js) -->
-    <form class="footer-contact" id="contact" novalidate>
-        <h2 data-footer-i18n="contactTitle">CONTACT US</h2>
-        <div class="contact-row">
-            <label class="sr-only" for="contactEmail" data-footer-i18n="emailLabel">Your email</label>
-            <input type="email" id="contactEmail" autocomplete="email" placeholder="Your email">
-            <button type="submit" class="btn-gold-sm" data-footer-i18n="sendBtn">SEND</button>
-        </div>
-        <p class="contact-msg" id="contactMsg" role="status">Ask about a bag or a weaver.</p>
-    </form>
 </footer>
-<script src="footer.js"></script>
 
 
 <script>
@@ -1069,97 +1094,48 @@ body {
 
 
     // EN / FIL HEADER SELECTOR
-    // Swaps every element with data-i18n="key" (and data-i18n-placeholder) using the text below.
-    // The choice is saved under the same key the Bags page uses, so it carries between pages.
 
-    var HOME_TEXT = {
-        en: {
-            navHome: 'HOME', navAbout: 'ABOUT', navBags: 'BAGS', navRegion: 'REGION',
-            searchPlaceholder: 'Search bags, regions, and stories...', searchBtn: 'SEARCH',
-            savedTitle: 'YOUR SAVED BAGS',
-            heroTitle: 'Our Weave, Our Story',
-            tagline: 'Handwoven stories from ten Philippine regions.',
-            tagline2: 'Celebrating local products, arts, and Filipino craftsmanship.',
-            featuredTitle: 'FEATURED BAGS',
-            descInabel: 'Crisp plaid handwoven on traditional wooden looms.',
-            descIgorot: 'Bold mountain stripes carried from the Cordillera highlands.',
-            descAbaca: 'Sturdy abaca fiber with hand-strung wooden bead handles.',
-            seeAllBags: 'SEE ALL BAGS',
-            regionsTitle: '10 WEAVING REGIONS', exploreRegions: 'EXPLORE REGIONS',
-            aboutTitle: 'ABOUT HABINATIN',
-            aboutP1: 'HabiNatin is a promotion site that showcases the local weavers and tells their story, while highlighting the skill they have in making bags made from weaving. This project aims to promote the traditional Filipino craftsmanship by showcasing the locally made products made from weaving.',
-            aboutP2: 'This is targeted towards Filipino locals, tourists and people who are interested in traditional crafts. The intention of this site is to tell people about these products and the people who make them in order to raise awareness and appreciation for Filipino weaving.',
-            readMore: 'READ MORE',
-            blogTitle: 'FROM THE BLOG',
-            tagWeaving: 'CELEBRITY STYLE · DAILY TRIBUNE', tagGuide: 'BAG TRENDS · RADAR', tagEdit: 'COLLAB · PHILSTAR LIFE',
-            post1Title: 'Miss Universe PH Bea Millan-Windorski carries a solihiya bag',
-            post1Text: 'For her Miss Universe 2026 send-off, the beauty queen paired Inabel fabric with a bag woven in the solihiya pattern.',
-            post2Title: 'The elevated bayong is the new luxury bag',
-            post2Text: 'Filipino designers are turning buntal, abaca, wicker and solihiya weaves into stylish, high-end bags.',
-            post3Title: 'Adidas x Bayongciaga turn the bayong sporty',
-            post3Text: 'A limited run of woven bayong bags with Adidas’ three stripes, made with the local label Bayongciaga for Women’s Month.',
-            seeAllPosts: 'SEE ALL BLOG POSTS'
-        },
-        fil: {
-            navHome: 'TAHANAN', navAbout: 'TUNGKOL', navBags: 'MGA BAG', navRegion: 'REHIYON',
-            searchPlaceholder: 'Maghanap ng bag, rehiyon, at kuwento...', searchBtn: 'HANAPIN',
-            savedTitle: 'MGA NAKA-SAVE MONG BAG',
-            heroTitle: 'Ating Habi, Ating Kuwento',
-            tagline: 'Mga habing kuwento mula sa sampung rehiyon ng Pilipinas.',
-            tagline2: 'Ipinagdiriwang ang lokal na produkto, sining, at husay ng mga Pilipino.',
-            featuredTitle: 'TAMPOK NA MGA BAG',
-            descInabel: 'Malinis na plaid na hinabi sa tradisyonal na kahoy na habihan.',
-            descIgorot: 'Matitingkad na guhit mula sa kabundukan ng Cordillera.',
-            descAbaca: 'Matibay na hibla ng abaka na may hawakang gawa sa butil ng kahoy.',
-            seeAllBags: 'TINGNAN ANG LAHAT NG BAG',
-            regionsTitle: '10 REHIYON NG PAGHAHABI', exploreRegions: 'TUKLASIN ANG MGA REHIYON',
-            aboutTitle: 'TUNGKOL SA HABINATIN',
-            aboutP1: 'Ang HabiNatin ay isang site na nagtatampok sa mga lokal na manghahabi at nagkukuwento ng kanilang buhay, habang ipinapakita ang kanilang husay sa paggawa ng mga habing bag. Layunin ng proyektong ito na itaguyod ang tradisyonal na kasanayang Pilipino sa pamamagitan ng pagtatampok sa mga lokal na produktong hinabi.',
-            aboutP2: 'Para ito sa mga lokal na Pilipino, mga turista, at sinumang interesado sa tradisyonal na sining. Nais ng site na ito na ipakilala ang mga produktong ito at ang mga taong gumagawa nito upang mapalawak ang kaalaman at pagpapahalaga sa paghahabing Pilipino.',
-            readMore: 'MAGBASA PA',
-            blogTitle: 'MULA SA BLOG',
-            tagWeaving: 'ESTILO NG ARTISTA · DAILY TRIBUNE', tagGuide: 'USO SA BAG · RADAR', tagEdit: 'COLLAB · PHILSTAR LIFE',
-            post1Title: 'Miss Universe PH Bea Millan-Windorski, may dalang solihiya bag',
-            post1Text: 'Sa kanyang pag-alis para sa Miss Universe 2026, ipinares ng beauty queen ang telang Inabel sa bag na hinabi sa disenyong solihiya.',
-            post2Title: 'Ang pinagandang bayong ang bagong luxury bag',
-            post2Text: 'Ginagawang istilong mamahaling bag ng mga Pilipinong designer ang habing buntal, abaka, wicker at solihiya.',
-            post3Title: 'Ginawang sporty ng Adidas x Bayongciaga ang bayong',
-            post3Text: 'Limitadong labas ng mga habing bayong na may tatlong guhit ng Adidas, gawa kasama ang lokal na brand na Bayongciaga para sa Buwan ng Kababaihan.',
-            seeAllPosts: 'TINGNAN ANG LAHAT NG POST'
-        }
-    };
+    document.getElementById('languageEN').addEventListener('click', function () {
 
-    var currentLang = 'en';
-    try { currentLang = JSON.parse(localStorage.getItem('habinatin-lang')) === 'fil' ? 'fil' : 'en'; } catch (e) {}
+        document.getElementById('languageEN').classList.add('is-active');
 
-    function setLanguage(lang) {
-        currentLang = lang;
-        var text = HOME_TEXT[lang];
-        document.documentElement.lang = lang;
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-            if (text[el.dataset.i18n]) el.textContent = text[el.dataset.i18n];
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-            el.placeholder = text[el.dataset.i18nPlaceholder];
-            el.setAttribute('aria-label', el.placeholder);
-        });
-        // the footer has its own text in footer.js
-        if (window.applyFooterLanguage) window.applyFooterLanguage(lang);
-        ['en', 'fil'].forEach(function (code) {
-            var btn = document.getElementById(code === 'en' ? 'languageEN' : 'languageFIL');
-            btn.classList.toggle('is-active', code === lang);
-            btn.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
-        });
-        try { localStorage.setItem('habinatin-lang', JSON.stringify(lang)); } catch (e) {}
-    }
+        document.getElementById('languageFIL').classList.remove('is-active');
 
-    document.getElementById('languageEN').addEventListener('click', function () { setLanguage('en'); });
-    document.getElementById('languageFIL').addEventListener('click', function () { setLanguage('fil'); });
-    setLanguage(currentLang);
+        document.getElementById('languageEN').setAttribute('aria-pressed', 'true');
 
-    // The footer's Contact Us form is handled by footer.js
+        document.getElementById('languageFIL').setAttribute('aria-pressed', 'false');
+
+    });
+
+
+    document.getElementById('languageFIL').addEventListener('click', function () {
+
+        document.getElementById('languageFIL').classList.add('is-active');
+
+        document.getElementById('languageEN').classList.remove('is-active');
+
+        document.getElementById('languageFIL').setAttribute('aria-pressed', 'true');
+
+        document.getElementById('languageEN').setAttribute('aria-pressed', 'false');
+
+    });
+
+
+    // CONTACT FORM
+    // Front-end confirmation only. No email service is connected.
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        document.getElementById('contactStatus').textContent =
+            'Thank you! Your email address has been entered.';
+
+        document.getElementById('contactForm').reset();
+
+    });
 
 </script>
-
+<a href="admin.html" class="admin-fab" title="Admin" aria-label="Admin"></a>
 </body>
 </html>
