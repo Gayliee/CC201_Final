@@ -1,4 +1,4 @@
-﻿/* These earlier experimental rules were never linked to about.html.
+/* These earlier experimental rules were never linked to about.html.
    Keep them inactive so the current page retains its existing appearance. */
 @media not all {
 body {
@@ -237,136 +237,16 @@ body {
     line-height: 1.6;
     text-align: left;
 }
-
-/* ---------- History of Filipino Weaving: framed-photo timeline ---------- */
-.about-history {
-    background-color: #454c30;
-    padding: 4rem clamp(20px, 4vw, 48px) 5rem;
+.admin-fab{
+  position:fixed; right:24px; bottom:24px; /* bottom-right corner */
+z-index:999;
+  width:56px; height:56px;                 /* circle size */
+  border-radius:50%;                       /* makes it round */
+  background:#f4a261 url("user.png") center / 26px no-repeat; /* 26px = icon size */
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:transform .15s, background-color .15s;
 }
-.about-history .history-text h2 {
-    color: #f5e9d3;
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-}
-
-.timeline {
-    --line: #C9A86A;
-    --gap: 72px;
-    position: relative;
-    max-width: 1040px;
-    margin: 3rem auto 0;
-    padding: 0;
-    list-style: none;
-}
-/* The vertical line running down the middle. */
-.timeline::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 3px;
-    transform: translateX(-50%);
-    background: var(--line);
-}
-
-.tl-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr);
-    align-items: center;
-}
-.tl-item + .tl-item {
-    margin-top: 1rem;
-}
-/* Odd events: frame left, text right. Even events: text left, frame right. */
-.tl-item .tl-frame { grid-column: 1; grid-row: 1; }
-.tl-item .tl-text  { grid-column: 3; grid-row: 1; text-align: left; }
-.tl-item:nth-child(even) .tl-frame { grid-column: 3; }
-.tl-item:nth-child(even) .tl-text  { grid-column: 1; text-align: right; }
-
-/* Framed photo (white background already removed from the image files). */
-.tl-frame {
-    justify-self: center;
-    width: min(100%, 300px);
-    padding: 1.5rem 0;
-}
-.tl-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-}
-
-/* Text block with a dot on the line, level with the year. */
-.tl-text {
-    position: relative;
-}
-.tl-text::before {
-    content: "";
-    position: absolute;
-    top: 1.55rem;
-    left: calc(var(--gap) / -2);
-    width: 18px;
-    height: 18px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: #E3A33B;
-    box-shadow: 0 0 0 4px #454c30;
-}
-.tl-item:nth-child(even) .tl-text::before {
-    left: auto;
-    right: calc(var(--gap) / -2);
-    transform: translate(50%, -50%);
-}
-
-.about-history .tl-year {
-    margin: 0;
-    font-family: "Fraunces", serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1.05;
-    color: #f5e9d3;
-}
-.about-history .tl-label {
-    min-height: 0;
-    margin: 0.5rem 0 0.4rem;
-    font-family: "Inter", sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-align: inherit;
-    color: #E3A33B;
-}
-.about-history .tl-desc {
-    min-height: 0;
-    max-width: 34ch;
-    margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    text-align: inherit;
-    color: #f5e9d3;
-}
-.tl-item:nth-child(even) .tl-desc {
-    margin-left: auto;
-}
-
-/* Small screens: line on the left, frame above its text. */
-@media (max-width: 800px) {
-    .timeline { --gap: 48px; }
-    .timeline::before { left: 22px; }
-    .tl-item {
-        grid-template-columns: var(--gap) minmax(0, 1fr);
-        align-items: start;
-    }
-    .tl-item .tl-frame,
-    .tl-item:nth-child(even) .tl-frame { grid-column: 2; grid-row: 1; width: min(100%, 240px); padding: 1.5rem 0 1rem; }
-    .tl-item .tl-text,
-    .tl-item:nth-child(even) .tl-text { grid-column: 2; grid-row: 2; text-align: left; }
-    .tl-item:nth-child(even) .tl-text::before {
-        left: calc(var(--gap) / -2 - 2px);
-        right: auto;
-        transform: translate(-50%, -50%);
-    }
-    .tl-text::before { left: calc(var(--gap) / -2 - 2px); }
-    .tl-item:nth-child(even) .tl-desc { margin-left: 0; }
+.admin-fab:hover{
+  background-color:#e8914a;                /* darker orange on hover */
+  transform:scale(1.08);                   /* grows slightly */
 }

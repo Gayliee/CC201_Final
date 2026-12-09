@@ -1,0 +1,13 @@
+body{margin:0;min-height:100vh;display:grid;place-items:center;
+      background:#f5e6d3;font-family:Archivo,sans-serif;color:#3a1f0b}
+.card{background:#fff;padding:36px;border-radius:16px;width:300px;
+      box-shadow:0 8px 24px rgba(0,0,0,.1)}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:1px}
+p{margin:0 0 20px;color:#8a6a52}
+label{display:block;font-weight:600;margin-bottom:12px}
+input{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;
+      border:1px solid #d8bfa5;border-radius:8px;font:inherit}
+button{width:100%;margin-top:8px;padding:12px;border:0;border-radius:999px;
+      background:#f4a261;color:#3a1f0b;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#e8914a}
+.error{color:#b3261e;min-height:20px;margin:10px 0 0;font-size:14px}

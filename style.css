@@ -305,9 +305,6 @@ p {
   background-repeat: no-repeat;
 }
 .split-media { display: flex; align-items: center; justify-content: center; }
-#region .split-media {
-    background: url("images/map-background.png") center / cover no-repeat;
-}
 .split-section h2 { text-align: left; }
 .split-section h2::after {
     content: "";
@@ -378,27 +375,17 @@ p {
     text-align: center;
     color: #922D1F;
 }
-
-/* Match the About page heading on the three individual pages. */
-.page-content:is(#bag, #region, #blog) > h2 {
-    font-family: "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 4rem;
-    overflow-wrap: anywhere;
+/* Floating admin button: orange circle with the user icon */
+.admin-fab{
+  position:fixed; right:24px; bottom:24px; /* bottom-right corner */
+z-index:999;
+  width:56px; height:56px;                 /* circle size */
+  border-radius:50%;                       /* makes it round */
+  background:#f4a261 url("user.png") center / 26px no-repeat; /* 26px = icon size */
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:transform .15s, background-color .15s;
 }
-.page-content:is(#bag, #region, #blog) > h2::after {
-    width: 150px;
-}
-@media (max-width: 400px) {
-    .page-content:is(#bag, #region, #blog) {
-        padding-inline: 8px;
-    }
-}
-@media (max-width: 350px) {
-    .page-content#bag {
-        padding-inline: 0;
-    }
-    .page-content#bag > h2 {
-        letter-spacing: -0.05em;
-    }
+.admin-fab:hover{
+  background-color:#e8914a;                /* darker orange on hover */
+  transform:scale(1.08);                   /* grows slightly */
 }

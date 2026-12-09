@@ -9,7 +9,6 @@
 <!-- style.css = shared site look (navbar, fonts, colors). bag.css = styles for this page only. -->
 <link rel="stylesheet" type="text/css" href="style.css">
 <link rel="stylesheet" type="text/css" href="bag.css">
-<link rel="stylesheet" type="text/css" href="footer.css">
 </head>
 
 <body class="bags-page">
@@ -60,6 +59,7 @@
     <!-- ============ FEATURE: PAGE TITLE + SEARCH BAR + SORT ============ -->
     <section class="page-head" id="top">
         <h1 data-i18n="title">BAGS</h1>
+        <span class="weave-rule" aria-hidden="true"></span>
 
         <form class="search-bar" id="searchForm" role="search">
             <label class="search-field" for="searchInput">
@@ -186,85 +186,8 @@
     <button type="button" class="btn-outline-sm drawer-clear" id="drawerClearAll" data-i18n="drawerClear">CLEAR ALL</button>
 </aside>
 
-<!-- ============ FEATURE: BAG DETAILS POPUP (opened by clicking a bag card) ============
-     Top: photo on the left, name / price / buttons / facts / pattern meaning on the right.
-     Bottom: inquiry form. Filled in by bag.js -->
-<dialog class="bag-dialog" id="bagDialog" aria-labelledby="dlgName">
-    <button type="button" class="icon-btn dlg-close" id="dlgClose" data-i18n-aria="closeAria" aria-label="Close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <div class="dlg-top">
-        <div class="dlg-photo"><img id="dlgImg" src="" alt=""></div>
-
-        <div class="dlg-info">
-            <h2 class="dlg-name" id="dlgName"></h2>
-            <p class="dlg-meta" id="dlgMeta"></p>
-            <p class="dlg-price" id="dlgPrice"></p>
-
-            <div class="dlg-actions">
-                <button type="button" class="btn-solid-sm" id="dlgInquire" data-i18n="inquireBtn">Inquire to buy</button>
-                <button type="button" class="btn-outline-sm dlg-save" id="dlgSave" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>
-                    <span id="dlgSaveText">Save to favorites</span>
-                </button>
-                <button type="button" class="btn-outline-sm" id="dlgShare" data-i18n="shareBtn">Share story</button>
-            </div>
-            <p class="dlg-share-msg" id="dlgShareMsg" role="status"></p>
-
-            <dl class="dlg-facts">
-                <div><dt data-i18n="wovenBy">Woven by</dt><dd id="dlgWeaver"></dd></div>
-                <div><dt data-i18n="materialLabel">Material</dt><dd id="dlgMaterial"></dd></div>
-                <div><dt data-i18n="techniqueLabel">Technique</dt><dd id="dlgTechnique"></dd></div>
-                <div><dt data-i18n="timeLabel">Time to make</dt><dd id="dlgTime"></dd></div>
-            </dl>
-
-            <h3 class="dlg-subtitle" data-i18n="patternTitle">What the pattern means</h3>
-            <p class="dlg-pattern" id="dlgPattern"></p>
-        </div>
-    </div>
-
-    <!-- Inquiry form: checks the fields, then keeps the inquiry in this browser for the admin page -->
-    <form class="inquiry" id="inquiryForm" novalidate>
-        <h3 class="dlg-subtitle" data-i18n="inquiryTitle">Send an inquiry to the weaver</h3>
-        <div class="inq-grid">
-            <label class="inq-field">
-                <span data-i18n="fullName">Full name</span>
-                <input type="text" id="inqName" autocomplete="name" placeholder="Juan dela Cruz">
-            </label>
-            <label class="inq-field">
-                <span data-i18n="emailField">Email</span>
-                <input type="email" id="inqEmail" autocomplete="email" placeholder="you@email.com">
-            </label>
-            <label class="inq-field">
-                <span data-i18n="inqType">Inquiry type</span>
-                <select id="inqType">
-                    <option value="buy" data-i18n="typeBuy">I want to buy this bag</option>
-                    <option value="custom" data-i18n="typeCustom">Custom or bulk order</option>
-                    <option value="shipping" data-i18n="typeShipping">Shipping question</option>
-                    <option value="story" data-i18n="typeStory">Ask about the weaver or the story</option>
-                </select>
-            </label>
-            <label class="inq-field">
-                <span data-i18n="quantity">Quantity</span>
-                <input type="number" id="inqQty" min="1" max="99" step="1" value="1" inputmode="numeric">
-            </label>
-            <label class="inq-field inq-wide">
-                <span data-i18n="messageField">Message</span>
-                <textarea id="inqMessage" rows="4" data-i18n-placeholder="messagePlaceholder"
-                          placeholder="Ask about price, shipping, or the story of this bag"></textarea>
-            </label>
-        </div>
-        <div class="inq-foot">
-            <button type="submit" class="btn-solid-sm" data-i18n="sendInquiry">Send inquiry</button>
-            <p class="inq-msg" id="inqMsg" role="status"></p>
-        </div>
-    </form>
-</dialog>
-
 <!-- All of the page's behavior lives in bag.js -->
 <script src="bag.js"></script>
-<!-- Admin shortcut (bottom-right corner) -->
-<a href="admin.html" class="admin-fab" title="Admin" aria-label="Admin"></a>
+<a href="login.html" class="admin-fab" title="Admin" aria-label="Admin"></a>
 </body>
 </html>
