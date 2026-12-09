@@ -287,13 +287,6 @@ document.addEventListener("click",e=>{
     openModal("Delete Post?",`<p>Delete <b>${esc(posts[i].title)}</b>? It will disappear from the blog. This cannot be undone.</p>`,"Delete",()=>{posts.splice(i,1);savePosts();render();toast("Post deleted")});return}
   if(t.dataset.delRegion){const i=+t.dataset.delRegion;regions.splice(i,1);saveRegions();render();toast("Region deleted");return}
   if(t.dataset.add==="region"){addRegion();return}
-  if(t.dataset.reset){
-    const what=t.dataset.reset;
-    openModal("Reset to original?",`<p>This removes every change you made to the ${what==="bags"?"bags and regions":"blog posts"} and brings back the original list.</p>`,"Reset",()=>{
-      if(what==="bags"){window.HabiBags.reset();bags=window.HabiBags.all();regions=window.HabiBags.regions()}
-      else{window.HabiPosts.reset();posts=window.HabiPosts.all()}
-      render();toast("Original list restored");
-    });return}
   switch(t.id){
     case "addNew":view==="blog"?postForm(null):view==="regions"?addRegion():bagForm(null);break;
     case "newPost":postForm(null);break;
