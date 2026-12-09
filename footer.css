@@ -116,3 +116,21 @@ body:has(> .site-footer) { margin: 0; }
     .site-footer { grid-template-columns: minmax(0, 1fr); }
     .footer-brand { border-right: 0; border-bottom: 2px solid rgba(201, 168, 106, 0.4); }
 }
+
+/* Floating admin button: orange circle with the user icon, on every page */
+.admin-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f4a261 url("user.png") center / 26px no-repeat;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    transition: transform .15s, background-color .15s;
+}
+.admin-fab:hover {
+    background-color: #e8914a;
+    transform: scale(1.08);
+}
