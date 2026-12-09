@@ -96,6 +96,7 @@
         'Weaving on the loom': 'Paghahabi sa habihan',
         'Finishing the bag': 'Pagtatapos ng bag',
         'Photo and video gallery': 'Galeriya ng larawan at bidyo',
+        'Photo coming soon': 'Paparating pa ang larawan',
         'Inabel': 'Inabel',
         'Igorot weaving': 'Habing Igorot',
         'Abaca weaving': 'Paghahabi ng abaka',

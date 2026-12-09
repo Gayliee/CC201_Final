@@ -262,14 +262,33 @@ function show(i) {
   document.getElementById('rCult').textContent = r.cult;
   document.getElementById('rShop').textContent = 'SHOP BAGS FROM ' + r.name.toUpperCase();
 
-    for (var n = 1; n <= 4; n++) {
-    document.getElementById('step' + n).src = 'images/regions/' + r.key + '/step' + n + '.jpg';
+  // Step photos: images/regions/<key>/step1.jpg ... step4.jpg (folder names are lowercase)
+  for (var n = 1; n <= 4; n++) {
+    var stepImg = document.getElementById('step' + n);
+    stepImg.alt = stepImg.parentElement.querySelector('strong').textContent;
+    showStepPhoto(stepImg, 'images/regions/' + r.key + '/step' + n + '.jpg');
   }
   for (var n = 1; n <= 6; n++) {
     document.getElementById('gal' + n).src = 'images/gallery/' + r.key + '/photo' + n + '.jpg';
   }
 
 }
+// Shows a step photo, or a "Photo coming soon" box if the file is missing
+function showStepPhoto(img, src) {
+  var box = img.parentElement.querySelector('.photo-soon');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'photo-soon';
+    box.textContent = 'Photo coming soon';
+    box.hidden = true;
+    img.after(box);
+  }
+  img.onload = function () { img.hidden = false; box.hidden = true; };
+  img.onerror = function () { img.hidden = true; box.hidden = false; };
+  img.hidden = false; box.hidden = true;
+  img.src = src;
+}
+
 REGIONS.forEach(function (r, i) {
   var li = document.createElement('li');
   var b = document.createElement('button');
