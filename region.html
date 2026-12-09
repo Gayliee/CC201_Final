@@ -16,19 +16,49 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 </style>
 <link rel="stylesheet" type="text/css" href="style.css">
 <link rel="stylesheet" type="text/css" href="region.css">
+<link rel="stylesheet" type="text/css" href="navbar.css">
+<script src="i18n.js"></script>
 <link rel="stylesheet" type="text/css" href="footer.css">
 </head>
 <body>
-<nav class="navbar">
+<!-- ============ NAVBAR (same on every page: logo, page links, search / saved / language / contact buttons) ============ -->
+<nav class="navbar" aria-label="Main">
+    <a href="index.html" class="nav-logo">
+        <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatin logo">
+    </a>
 
-    <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
     <ul class="nav-links">
         <li><a href="index.html">HOME</a></li>
         <li><a href="about.html">ABOUT</a></li>
         <li><a href="bag.html">BAGS</a></li>
-        <li><a href="region.html">REGION</a></li>
+        <li><a href="region.html" class="active" aria-current="page">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
     </ul>
+
+    <div class="nav-actions">
+        <!-- search icon: opens the Bags page with the search box ready -->
+        <button type="button" class="icon-btn" id="navSearch" data-i18n-aria="navSearchAria" aria-label="Search bags">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+        </button>
+
+        <!-- saved bags (heart): opens the saved-bags list on the Bags page; the badge shows how many are saved -->
+        <button type="button" class="icon-btn" id="navSaved" data-i18n-aria="navSavedAria" aria-label="Open saved bags">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>
+            <span class="badge" id="savedBadge" hidden>0</span>
+        </button>
+
+        <!-- language toggle (English / Filipino / Baybayin). Remembered between pages -->
+        <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+            <button type="button" data-lang="bay" aria-pressed="false" title="Baybayin" aria-label="Baybayin">ᜊᜌ᜔</button>
+        </div>
+
+        <!-- contact shortcut: scrolls to the Contact Us form in the footer -->
+        <a class="icon-btn" id="navContact" href="#contact" data-i18n-aria="navContactAria" aria-label="Contact us">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg>
+        </a>
+    </div>
 </nav>
 
 <main class="region-page" id="region">
@@ -132,6 +162,88 @@ var REGIONS = [
 ];
 
 
+// Filipino for each region (used when FIL or Baybayin is picked; see i18n.js)
+var REGIONS_FIL = {
+  "ilocos": {
+    "desc": "Ang Inabel ay ang tradisyonal na habing tela ng mga Ilocano, ginagawa sa kahoy na habihan at kilala sa matibay at masinsing habi.",
+    "tech": "Paghahabi sa kahoy na habihang may pedal, na gumagawa ng plaid at Inabel na may disenyo",
+    "mat": "Bulak (Kapas)",
+    "loc": "Pinili, Paoay at Sarrat, Ilocos Norte",
+    "cult": "Ang abel ay salitang Ilocano para sa habi. Ang dalubhasang manghahabi na si Magdalena Gamayo ng Pinili ay hinirang na Manlilikha ng Bayan noong 2012, at nagtuturo na ngayon ang mga lokal na sentro ng paghahabi sa mga batang manghahabi upang mapanatiling buhay ang sining."
+  },
+  "cordillera": {
+    "desc": "Ang habing Igorot ay may matitingkad na guhit at disenyong nakaugnay sa mga komunidad sa kabundukan ng Cordillera.",
+    "tech": "Paghahabi sa backstrap loom, kasama ang pinilian na disenyo ng Kalinga",
+    "mat": "Bulak (Kapas) at natural na pangkulay mula sa halaman",
+    "loc": "Kalinga, Ifugao, Mountain Province at Benguet",
+    "cult": "May kahulugan ang mga habing disenyo. Ang ilan ay nagpapakita ng nayon o pamilya ng manghahabi, ang ilan ay ng katayuan, at ang mga disenyong Ifugao ay maaaring kumatawan sa mga diyos. Gumagawa rin ng tela bilang regalo sa kasal at bilang telang panlibing."
+  },
+  "bicol": {
+    "desc": "Hinahabi ng mga taga-Bicol ang matibay na hibla ng abaka upang gawing bag, na kadalasang may hawakang gawa sa butil ng kahoy.",
+    "tech": "Paghahabi ng abaka sa habihan, na may burda at gantsilyo sa mga bag",
+    "mat": "Abaka, minsan may damong bangkuan",
+    "loc": "Albay (Malilipot, Daraga) at Camarines Sur (Baao, Buhi)",
+    "cult": "Isa ang Bicol sa pangunahing rehiyong nagtatanim ng abaka, at nagbibigay ng kabuhayan sa maraming kababaihan ang paghahabi. Mas simple ang mga disenyong Bicolano kaysa sa mga komunidad sa hilaga."
+  },
+  "samar": {
+    "desc": "Ang Basey, isang bayan sa Samar, ay kilala bilang Banig Capital ng Pilipinas. Ginagawa ng mga manghahabi nito, na karamihan ay kababaihan, ang tikog na makukulay na banig at ngayon ay mga bag at aksesorya.",
+    "tech": "Paghahabi ng banig gamit ang kinulayang piraso ng tikog, at pagbuburda sa banig",
+    "mat": "Tikog (isang uri ng damo), minsan dahon ng buri",
+    "loc": "Basey, Kanlurang Samar",
+    "cult": "Mas matanda pa sa panahon ng Espanyol ang paghahabi ng banig dito at ipinapasa mula sa ina hanggang sa anak na babae. Matapos ang Bagyong Yolanda noong 2013, nakatulong ang banig sa maraming pamilya na muling bumangon."
+  },
+  "bohol": {
+    "desc": "Ang saguran ang huling tradisyon ng paghahabi ng tela sa Bohol. Gumagawa ang mga manghahabi ng tela, bag, placemat at table runner mula sa hibla ng buri, na tinatawag na raffia.",
+    "tech": "Paghahabi ng hibla ng raffia sa habihan; hinahabi rin ang piraso ng kawayan upang gawing bag",
+    "mat": "Hibla ng buri (raffia), minsan hinahaluan ng bulak at iba pang hibla",
+    "loc": "Inabanga at Tubigon, hilagang-kanlurang Bohol",
+    "cult": "Mula pa noong panahon ng Espanyol, malaking industriyang pantahanan sa Inabanga ang paghahabi, na karamihan ay ginagawa ng kababaihan. Ngayon, ginagawang makabagong moda ng mga lokal na designer ang saguran."
+  },
+  "aklan": {
+    "desc": "Gumagawa ang mga manghahabi sa Aklan ng pino at magaang tela mula sa hibla ng dahon ng pinya. Naisama ang sining na ito sa listahan ng UNESCO ng Intangible Cultural Heritage noong Disyembre 2023.",
+    "tech": "Inihahanda at binubuhol ng kamay ang mga hibla, saka hinahabi sa habihan",
+    "mat": "Hibla ng piña mula sa dahon ng pinya Bisaya, minsan may seda o abaka",
+    "loc": "Kalibo, Aklan",
+    "cult": "Ipinapasa ang kasanayan sa loob ng pamilya, karamihan sa kababaihan. Ginamit ang telang piña sa barong na isinuot ng mga lider sa APEC summit noong 1996, at may taunang Piña and Fiber Festival sa Kalibo."
+  },
+  "iloilo": {
+    "desc": "Ang hablon ay salitang Hiligaynon para sa paghahabi at sa natapos na tela. Dating malaking sentro ng tela ang Iloilo, at Miag-ao na ngayon ang pangunahing bayan ng paghahabi nito.",
+    "tech": "Paghahabi sa kahoy na habihan (terol), na gumagawa ng patadyong, alampay at table runner",
+    "mat": "Bulak, may abaka, piña o seda",
+    "loc": "Miag-ao, Iloilo",
+    "cult": "Humina ang paghahabi noong huling bahagi ng 1800s nang mas kumita ang asukal. Muli itong binuhay ng mga kooperatiba at lokal na programa, at ginagamit ang hablon sa sablay ng UP."
+  },
+  "cotabato": {
+    "desc": "Ang T'nalak ay ang sagradong habing tela ng mga T'boli ng South Cotabato.",
+    "tech": "Abaca ikat: mga sinulid na tinina gamit ang pagtatali, hinahabi sa backstrap loom",
+    "mat": "Hibla ng abaka, natural na pangkulay",
+    "loc": "Lake Sebu, South Cotabato",
+    "cult": "Ang mga babaeng tinatawag na dreamweaver ay kumukuha ng disenyo mula sa panaginip, kung saan ginagabayan sila ng espiritung si Fu Dalu. Hinirang na Manlilikha ng Bayan si Lang Dulay, at taun-taong ipinagdiriwang ng South Cotabato ang T'nalak Festival."
+  },
+  "basilan": {
+    "desc": "Ang tennun ay salitang Yakan para sa habing tela. Naghahabi ang kababaihang Yakan ng matingkad at makukulay na geometric na disenyo na kilala sa buong Pilipinas.",
+    "tech": "Paghahabi sa backstrap loom; binibilang at pinagpapangkat ng manghahabi ang mga sinulid upang mabuo ang disenyo",
+    "mat": "Karamihan ay bulak, may kaunting hibla ng pinya at seda",
+    "loc": "Lamitan at iba pang bayan, Basilan",
+    "cult": "Hango ang mga disenyo sa kalikasan, tulad ng isda, alimango at kawayan, at sa Islamic na geometry. Hinirang na Manlilikha ng Bayan ang dalubhasang manghahabi na si Ambalang Ausalin dahil sa pag-iingat sa sining."
+  },
+  "maguindanao": {
+    "desc": "Ang inaul ay nangangahulugang hinabi sa Maguindanaon. Ito ang tradisyonal na tela ng mga Maguindanaon, na kadalasang ginagawang malong, isang pambalot na hugis-tubo.",
+    "tech": "Paghahabi sa habihan na may geometric na disenyo; isa sa pinakamahirap ang alon-alon na binaludan",
+    "mat": "Sinulid na bulak (tanor), rayon at seda",
+    "loc": "Buluan at mga kalapit na bayan, Maguindanao",
+    "cult": "Dating isinusuot ang inaul pangunahin ng mga maharlikang pamilya at itinuturing na tanda ng dangal. Ipinagdiriwang ito sa Inaul Festival sa Buluan, na may paligsahan sa paghahabi at parada."
+  }
+};
+if (window.HabiI18n) {
+  REGIONS.forEach(function (r) {
+    var f = REGIONS_FIL[r.key], pairs = {};
+    if (!f) return;
+    ['desc', 'tech', 'mat', 'loc', 'cult'].forEach(function (k) { pairs[r[k]] = f[k]; });
+    window.HabiI18n.add(pairs);
+  });
+}
+
 var chipList = document.getElementById('chips');
 function show(i) {
   var r = REGIONS[i];
@@ -195,6 +307,8 @@ show(0);
     </form>
 </footer>
 <script src="footer.js"></script>
+<script src="baybayin.js"></script>
+<script src="navbar.js"></script>
 
 <!-- Admin shortcut (bottom-right corner) -->
 <a href="login.html" class="admin-fab" title="Admin" aria-label="Admin"></a>

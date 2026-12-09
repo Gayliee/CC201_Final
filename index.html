@@ -6,6 +6,10 @@
 <title>HabiNatin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="navbar.css">
+<script src="i18n.js"></script>
+<script src="bags-data.js"></script>
+<script src="blog-data.js"></script>
 <link rel="stylesheet" type="text/css" href="footer.css">
 
 <style>
@@ -120,62 +124,6 @@ body {
 
 
 /* HEADER TOOLS: SEARCH, FAVORITES AND LANGUAGE */
-
-.navbar {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 18px;
-}
-
-.navbar > img {
-    max-width: 100%;
-    height: auto;
-}
-
-.navbar .nav-links {
-    justify-content: center;
-}
-
-.header-tools {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    white-space: nowrap;
-}
-
-.header-tool {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 7px;
-    border: 1px solid #d9c6a5;
-    border-radius: 4px;
-    background: #fffbf3;
-    color: #3b2418;
-    font: 600 11px Arial, sans-serif;
-    cursor: pointer;
-}
-
-.header-tool:hover,
-.header-tool.is-active {
-    background: #922d1f;
-    border-color: #922d1f;
-    color: #fff;
-}
-
-.header-tool.icon-tool {
-    font-size: 17px;
-}
-
-.favorite-count {
-    margin-left: 3px;
-    font-size: 10px;
-}
 
 .header-search-panel,
 .favorite-panel {
@@ -378,22 +326,6 @@ body {
 
 /* RESPONSIVE DESIGN */
 
-@media (max-width: 900px) {
-    .navbar {
-        grid-template-columns: auto 1fr;
-    }
-
-    .navbar .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-
-    .header-tools {
-        grid-column: 2;
-        grid-row: 1;
-    }
-}
-
 @media (max-width: 768px) {
 
     .home-footer-grid {
@@ -463,21 +395,6 @@ body {
     .home-blog-card p {
         font-size: .68rem;
     }
-
-    .navbar {
-        gap: 8px;
-    }
-
-    .header-tools {
-        gap: 4px;
-    }
-
-    .header-tool {
-        min-width: 28px;
-        height: 29px;
-        padding: 0 5px;
-        font-size: 10px;
-    }
 }
 
 @media (max-width: 460px) {
@@ -513,46 +430,43 @@ body {
 
 <!-- NAVIGATION BAR -->
 
-<nav class="navbar">
-
-    <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
+<!-- ============ NAVBAR (same on every page: logo, page links, search / saved / language / contact buttons) ============ -->
+<nav class="navbar" aria-label="Main">
+    <a href="index.html" class="nav-logo">
+        <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatin logo">
+    </a>
 
     <ul class="nav-links">
-        <li><a href="index.html" data-i18n="navHome">HOME</a></li>
-        <li><a href="about.html" data-i18n="navAbout">ABOUT</a></li>
-        <li><a href="bag.html" data-i18n="navBags">BAGS</a></li>
-        <li><a href="region.html" data-i18n="navRegion">REGION</a></li>
+        <li><a href="index.html" class="active" aria-current="page">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="bag.html">BAGS</a></li>
+        <li><a href="region.html">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
     </ul>
 
-    <!-- UPPER-RIGHT HEADER FEATURES -->
-
-    <div class="header-tools" aria-label="Homepage tools">
-
-        <button class="header-tool icon-tool"
-            id="openSearch"
-            type="button"
-            aria-label="Open search"
-            title="Search">⌕</button>
-
-        <button class="header-tool icon-tool"
-            id="openFavorites"
-            type="button"
-            aria-label="View saved bags"
-            title="Saved bags">
-            ♡<span class="favorite-count" id="favoriteCount">0</span>
+    <div class="nav-actions">
+        <!-- search icon: opens the homepage search panel -->
+        <button type="button" class="icon-btn" id="openSearch" aria-label="Open search" title="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
         </button>
 
-        <button class="header-tool is-active"
-            id="languageEN"
-            type="button"
-            aria-pressed="true">EN</button>
+        <!-- saved bags (heart): opens the saved-bags panel; the badge shows how many are saved -->
+        <button type="button" class="icon-btn" id="openFavorites" aria-label="View saved bags" title="Saved bags">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>
+            <span class="badge" id="favoriteCount" hidden>0</span>
+        </button>
 
-        <button class="header-tool"
-            id="languageFIL"
-            type="button"
-            aria-pressed="false">FIL</button>
+        <!-- language toggle (English / Filipino / Baybayin). Remembered between pages -->
+        <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" id="languageEN" aria-pressed="true">EN</button>
+            <button type="button" id="languageFIL" aria-pressed="false">FIL</button>
+            <button type="button" id="languageBAY" aria-pressed="false" title="Baybayin" aria-label="Baybayin">ᜊᜌ᜔</button>
+        </div>
 
+        <!-- contact shortcut: scrolls to the Contact Us form in the footer -->
+        <a class="icon-btn" id="navContact" href="#contact" aria-label="Contact us" title="Contact us">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg>
+        </a>
     </div>
 
     <!-- SEARCH PANEL -->
@@ -620,93 +534,32 @@ body {
 
     <h2 data-i18n="featuredTitle">FEATURED BAGS</h2>
 
-    <div class="bag-grid">
+    <!-- Filled from bags-data.js: every bag the admin marks as "featured" (and Published) -->
+    <div class="bag-grid" id="featuredGrid"></div>
 
-        <article class="bag-card">
-
-            <div class="bag-photo">
-                <img src="images/bag-ilocano-inabel-cutout.png"
-                    alt="Black and white plaid Inabel tote bag with leather straps"
-                    loading="lazy">
-            </div>
-
-            <h3>Ilocano Inabel</h3>
-
-            <p class="bag-desc" data-i18n="descInabel">
-                Crisp plaid handwoven on traditional wooden looms.
-            </p>
-
-            <div class="bag-meta">
-
-                <span class="bag-region">Ilocos Norte</span>
-
-                <button class="heart"
-                    type="button"
-                    aria-label="Save Ilocano Inabel"
-                    aria-pressed="false">&#9825;</button>
-
-            </div>
-
-        </article>
-
-
-        <article class="bag-card">
-
-            <div class="bag-photo">
-                <img src="images/bag-igorot-weave-cutout.png"
-                    onerror="this.onerror=null; this.src='images/bag-igorot-weave.webp';"
-                    alt="Green striped handwoven Igorot bag"
-                    loading="lazy">
-            </div>
-
-            <h3>Igorot Weaving Traditions</h3>
-
-            <p class="bag-desc" data-i18n="descIgorot">
-                Bold mountain stripes carried from the Cordillera highlands.
-            </p>
-
-            <div class="bag-meta">
-
-                <span class="bag-region">Cordillera</span>
-
-                <button class="heart"
-                    type="button"
-                    aria-label="Save Igorot weave bag"
-                    aria-pressed="false">&#9825;</button>
-
-            </div>
-
-        </article>
-
-
-        <article class="bag-card">
-
-            <div class="bag-photo">
-                <img src="images/bag-bicolano-abaca-cutout.png"
-                    alt="Red striped abaca handbag with wooden bead handles"
-                    loading="lazy">
-            </div>
-
-            <h3>Bicolano Abaca</h3>
-
-            <p class="bag-desc" data-i18n="descAbaca">
-                Sturdy abaca fiber with hand-strung wooden bead handles.
-            </p>
-
-            <div class="bag-meta">
-
-                <span class="bag-region">Bicol</span>
-
-                <button class="heart"
-                    type="button"
-                    aria-label="Save Bicolano abaca bag"
-                    aria-pressed="false">&#9825;</button>
-
-            </div>
-
-        </article>
-
-    </div>
+    <script>
+    (function () {
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem('habinatin-saved')) || []; } catch (e) {}
+        var esc = function (v) {
+            return String(v).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        };
+        var featured = window.HabiBags.published().filter(function (bag) { return bag.featured; });
+        document.getElementById('featuredGrid').innerHTML = featured.map(function (bag) {
+            var on = saved.indexOf(bag.id) !== -1;
+            return '<article class="bag-card" data-id="' + esc(bag.id) + '">' +
+                '<a class="bag-photo" href="bag.html#bag=' + encodeURIComponent(bag.id) + '">' +
+                    '<img src="' + esc(bag.image) + '" alt="' + esc(bag.alt) + '" loading="lazy"></a>' +
+                '<h3><a href="bag.html#bag=' + encodeURIComponent(bag.id) + '">' + esc(bag.name) + '</a></h3>' +
+                '<p class="bag-desc" data-desc-en="' + esc(bag.desc[0]) + '" data-desc-fil="' + esc(bag.desc[1]) + '">' + esc(bag.desc[0]) + '</p>' +
+                '<div class="bag-meta"><span class="bag-region">' + esc(bag.region) + '</span>' +
+                    '<button class="heart" type="button" aria-label="Save ' + esc(bag.name) + '" aria-pressed="' + on + '">' + (on ? '&#9829;' : '&#9825;') + '</button>' +
+                '</div></article>';
+        }).join('');
+    })();
+    </script>
 
     <a class="btn btn-outline" href="bag.html" data-i18n="seeAllBags">SEE ALL BAGS</a>
 
@@ -788,67 +641,28 @@ body {
     </div>
 
 
-    <div class="home-blog-grid">
+    <!-- Filled from blog-data.js: the posts the admin marks "Show on homepage". Each card opens the article. -->
+    <div class="home-blog-grid" id="homeBlogGrid"></div>
 
-        <!-- Featured stories: real news reports. Each card opens the original article.
-             Photos are the ones each outlet published with its story. -->
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://tribune.net.ph/amp/story/2026/11/05/bea-millan-windorski-showcases-filipino-heritage-in-miss-universe-2026-departure-outfit">
-
-            <img
-                src="https://images.assettype.com/tribune/2026-11-05/8gt3x87h/IMG3070.jpeg?w=900&amp;auto=format&amp;q=70&amp;rect=0%2C146%2C1920%2C1080&amp;h=506&amp;fit=crop"
-                alt="Bea Millan-Windorski at her Miss Universe send-off (photo: Daily Tribune)"
-                loading="lazy" referrerpolicy="no-referrer">
-
-            <span class="blog-tag" data-i18n="tagWeaving">CELEBRITY STYLE · DAILY TRIBUNE</span>
-
-            <h3 data-i18n="post1Title">Miss Universe PH Bea Millan-Windorski carries a solihiya bag</h3>
-
-            <p data-i18n="post1Text">
-                For her Miss Universe 2026 send-off, the beauty queen paired Inabel fabric with a bag woven in the solihiya pattern.
-            </p>
-
-        </a>
-
-
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://radar.ph/elevated-bayongs-or-baskets-could-be-the-luxury-accessory-that-filipino-designers-can-truly-rule/">
-
-            <img
-                src="https://radar.ph/wp-content/uploads/2026/04/Bayong.jpeg"
-                alt="Handwoven bayong bags (photo: Radar)"
-                loading="lazy" referrerpolicy="no-referrer">
-
-            <span class="blog-tag" data-i18n="tagGuide">BAG TRENDS · RADAR</span>
-
-            <h3 data-i18n="post2Title">The elevated bayong is the new luxury bag</h3>
-
-            <p data-i18n="post2Text">
-                Filipino designers are turning buntal, abaca, wicker and solihiya weaves into stylish, high-end bags.
-            </p>
-
-        </a>
-
-
-        <a class="home-blog-card" target="_blank" rel="noopener"
-            href="https://philstarlife.com/style/599260-adidas-woven-bayong-bags">
-
-            <img
-                src="https://d2nnykqiaju69u.cloudfront.net/pslife_photos/Gretchen/649008507_1328607682633970_1962717733377634999_n.jpg"
-                alt="Adidas x Bayongciaga woven bags (photo: PhilSTAR Life)"
-                loading="lazy" referrerpolicy="no-referrer">
-
-            <span class="blog-tag" data-i18n="tagEdit">COLLAB · PHILSTAR LIFE</span>
-
-            <h3 data-i18n="post3Title">Adidas x Bayongciaga turn the bayong sporty</h3>
-
-            <p data-i18n="post3Text">
-                A limited run of woven bayong bags with Adidas’ three stripes, made with the local label Bayongciaga for Women’s Month.
-            </p>
-
-        </a>
-
-    </div>
+    <script>
+    (function () {
+        var esc = function (v) {
+            return String(v).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        };
+        var posts = window.HabiPosts.all().filter(function (post) { return post.home; }).slice(0, 3);
+        document.getElementById('homeBlogGrid').innerHTML = posts.map(function (post) {
+            var tag = (post.tag + ' · ' + post.source).toUpperCase();
+            return '<a class="home-blog-card" target="_blank" rel="noopener" href="' + esc(post.link) + '">' +
+                '<img src="' + esc(post.image) + '" alt="' + esc(post.title) + ' (photo: ' + esc(post.source) + ')" loading="lazy" referrerpolicy="no-referrer">' +
+                '<span class="blog-tag">' + esc(tag) + '</span>' +
+                '<h3 data-desc-en="' + esc(post.title) + '" data-desc-fil="' + esc(post.titleFil || post.title) + '">' + esc(post.title) + '</h3>' +
+                '<p data-desc-en="' + esc(post.text) + '" data-desc-fil="' + esc(post.textFil || post.text) + '">' + esc(post.text) + '</p>' +
+                '</a>';
+        }).join('');
+    })();
+    </script>
 
     <div class="home-blog-more">
         <a href="blog.html" data-i18n="seeAllPosts">SEE ALL BLOG POSTS</a>
@@ -884,6 +698,7 @@ body {
     </form>
 </footer>
 <script src="footer.js"></script>
+<script src="baybayin.js"></script>
 
 
 <script>
@@ -916,6 +731,11 @@ body {
 
     // FEATURED BAG HEART BUTTONS
 
+    // Saved bags are shared with the Bags page (same list, key "habinatin-saved")
+    function loadSaved() {
+        try { return JSON.parse(localStorage.getItem('habinatin-saved')) || []; } catch (e) { return []; }
+    }
+
     document.querySelectorAll('.heart').forEach(function (btn) {
 
         btn.addEventListener('click', function () {
@@ -925,6 +745,11 @@ body {
             btn.setAttribute('aria-pressed', on);
 
             btn.innerHTML = on ? '&#9829;' : '&#9825;';
+
+            var id = btn.closest('.bag-card').dataset.id;
+            var saved = loadSaved().filter(function (x) { return x !== id; });
+            if (on) saved.push(id);
+            try { localStorage.setItem('habinatin-saved', JSON.stringify(saved)); } catch (e) {}
 
         });
 
@@ -1004,21 +829,16 @@ body {
 
     function updateFavoritePanel() {
 
-        var saved = [];
-
-        document.querySelectorAll('.bag-card').forEach(function (card) {
-
-            var heart = card.querySelector('.heart');
-
-            if (heart && heart.getAttribute('aria-pressed') === 'true') {
-
-                saved.push(card.querySelector('h3').textContent);
-
-            }
-
-        });
+        // names of every saved bag (from the homepage or the Bags page)
+        var allBags = window.HabiBags.published();
+        var saved = loadSaved().map(function (id) {
+            var bag = allBags.find(function (b) { return b.id === id; });
+            return bag ? bag.name : null;
+        }).filter(Boolean);
 
         document.getElementById('favoriteCount').textContent = saved.length;
+
+        document.getElementById('favoriteCount').hidden = saved.length === 0;
 
         var list = document.getElementById('favoriteList');
 
@@ -1027,7 +847,7 @@ body {
         if (!saved.length) {
 
             list.innerHTML =
-                '<p>No saved bags yet. Tap a heart on a featured bag to save it.</p>';
+                '<p>No saved bags yet. Tap a heart on a bag to save it.</p>';
 
             return;
 
@@ -1066,6 +886,8 @@ body {
         heart.addEventListener('click', updateFavoritePanel);
 
     });
+
+    updateFavoritePanel();
 
 
     // EN / FIL HEADER SELECTOR
@@ -1130,31 +952,46 @@ body {
     };
 
     var currentLang = 'en';
-    try { currentLang = JSON.parse(localStorage.getItem('habinatin-lang')) === 'fil' ? 'fil' : 'en'; } catch (e) {}
+    try {
+        var savedLang = JSON.parse(localStorage.getItem('habinatin-lang'));
+        if (savedLang === 'fil' || savedLang === 'bay') currentLang = savedLang;
+    } catch (e) {}
+
+    // Baybayin ('bay') shows the Filipino text, written in Baybayin script by baybayin.js
+    var LANG_BUTTONS = { en: 'languageEN', fil: 'languageFIL', bay: 'languageBAY' };
 
     function setLanguage(lang) {
         currentLang = lang;
-        var text = HOME_TEXT[lang];
-        document.documentElement.lang = lang;
+        var textLang = lang === 'en' ? 'en' : 'fil';
+        var text = HOME_TEXT[textLang];
+        // put the page back in normal letters first, then write the new language
+        if (window.HabiBaybayin) window.HabiBaybayin.set(false);
+        document.documentElement.lang = textLang;
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
             if (text[el.dataset.i18n]) el.textContent = text[el.dataset.i18n];
+        });
+        document.querySelectorAll('[data-desc-en]').forEach(function (el) {
+            el.textContent = textLang === 'fil' ? el.dataset.descFil : el.dataset.descEn;
         });
         document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
             el.placeholder = text[el.dataset.i18nPlaceholder];
             el.setAttribute('aria-label', el.placeholder);
         });
         // the footer has its own text in footer.js
-        if (window.applyFooterLanguage) window.applyFooterLanguage(lang);
-        ['en', 'fil'].forEach(function (code) {
-            var btn = document.getElementById(code === 'en' ? 'languageEN' : 'languageFIL');
+        if (window.applyFooterLanguage) window.applyFooterLanguage(textLang);
+        Object.keys(LANG_BUTTONS).forEach(function (code) {
+            var btn = document.getElementById(LANG_BUTTONS[code]);
             btn.classList.toggle('is-active', code === lang);
             btn.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
         });
         try { localStorage.setItem('habinatin-lang', JSON.stringify(lang)); } catch (e) {}
+        if (window.HabiI18n) window.HabiI18n.set(textLang);   // everything else on the page (i18n.js)
+        if (window.HabiBaybayin) window.HabiBaybayin.set(lang === 'bay');
     }
 
     document.getElementById('languageEN').addEventListener('click', function () { setLanguage('en'); });
     document.getElementById('languageFIL').addEventListener('click', function () { setLanguage('fil'); });
+    document.getElementById('languageBAY').addEventListener('click', function () { setLanguage('bay'); });
     setLanguage(currentLang);
 
     // The footer's Contact Us form is handled by footer.js

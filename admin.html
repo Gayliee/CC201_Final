@@ -4,11 +4,11 @@
     1. CSS variables (colours, font)  -> search ":root" in admin.css
     2. Sidebar links                  -> search "SIDEBAR"
     3. Stat cards                     -> search "STAT CARDS"
-    4. Sample data (bags, inquiries, posts) -> search "SAMPLE DATA" in admin.js
-    5. Button behaviour               -> search "EVENTS" in admin.js
-  Everything is sample data kept in memory: a page refresh resets it.
-  To connect a real backend, replace the arrays in SAMPLE DATA with
-  data from your server and call render() after loading it.
+    4. The bag catalog                -> bags-data.js (shared with bag.html and index.html)
+    5. The blog posts                 -> blog-data.js (shared with blog.html and index.html)
+    6. Button behaviour               -> search "EVENTS" in admin.js
+  Every change made here is saved in this browser (localStorage) and shows
+  on the website when it is opened in the same browser.
 -->
 <html lang="en">
 <head>
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HabiNatin Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -59,7 +59,7 @@ To add a page: add a button here + a matching section in <main>. -->
           <div class="stat"><span>Bags Listed</span><b id="stBags">0</b><small id="stBagsSub"></small></div>
           <div class="stat"><span>New Inquiries</span><b id="stInq">0</b><small>Waiting for a reply</small></div>
           <div class="stat"><span>Blog Posts</span><b id="stPosts">0</b><small>Published stories</small></div>
-          <div class="stat"><span>Most Saved Bag</span><b id="stSaved" style="font-size:20px">—</b><small id="stSavedSub"></small></div>
+          <div class="stat"><span>Saved Bags (hearts)</span><b id="stSaved">0</b><small id="stSavedSub"></small></div>
         </div>
 
         <!-- MANAGE BAGS: filters, table, pagination -->
@@ -70,6 +70,8 @@ To add a page: add a button here + a matching section in <main>. -->
               <button class="pill on" data-f="All">All</button>
               <button class="pill" data-f="Published">Published</button>
               <button class="pill" data-f="Draft">Draft</button>
+              <button class="pill" data-f="Featured">Homepage</button>
+              <button class="pill" data-reset="bags" title="Undo every change to the bags">Reset to original</button>
             </div>
           </div>
           <div class="scroll">
@@ -91,7 +93,7 @@ To add a page: add a button here + a matching section in <main>. -->
           <div class="panel">
             <div class="panel-head"><h2>Latest Blog Posts</h2></div>
             <div id="postList"></div>
-            <div class="foot"><button class="btn" id="newPost">+ New Post</button></div>
+            <div class="foot"><button class="btn" id="newPost">+ New Post</button> <button class="btn" data-reset="posts">Reset to original</button></div>
           </div>
         </div>
       </section>
@@ -127,6 +129,8 @@ Regions, Translations, Pages are placeholders: replace the text with real conten
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="bags-data.js"></script>
+<script src="blog-data.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

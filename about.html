@@ -8,19 +8,49 @@
 
 <link rel="stylesheet" type="text/css" href="style.css">
 <link rel="stylesheet" type="text/css" href="about.css">
+<link rel="stylesheet" type="text/css" href="navbar.css">
+<script src="i18n.js"></script>
 <link rel="stylesheet" type="text/css" href="footer.css">
 </head>
 <body>
-<nav class="navbar">
+<!-- ============ NAVBAR (same on every page: logo, page links, search / saved / language / contact buttons) ============ -->
+<nav class="navbar" aria-label="Main">
+    <a href="index.html" class="nav-logo">
+        <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatin logo">
+    </a>
 
-    <img src="HabiNatinLogo.png" height="75" width="160" alt="HabiNatinLogo">
     <ul class="nav-links">
         <li><a href="index.html">HOME</a></li>
-        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="about.html" class="active" aria-current="page">ABOUT</a></li>
         <li><a href="bag.html">BAGS</a></li>
         <li><a href="region.html">REGION</a></li>
         <li><a href="blog.html">BLOG</a></li>
     </ul>
+
+    <div class="nav-actions">
+        <!-- search icon: opens the Bags page with the search box ready -->
+        <button type="button" class="icon-btn" id="navSearch" data-i18n-aria="navSearchAria" aria-label="Search bags">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+        </button>
+
+        <!-- saved bags (heart): opens the saved-bags list on the Bags page; the badge shows how many are saved -->
+        <button type="button" class="icon-btn" id="navSaved" data-i18n-aria="navSavedAria" aria-label="Open saved bags">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>
+            <span class="badge" id="savedBadge" hidden>0</span>
+        </button>
+
+        <!-- language toggle (English / Filipino / Baybayin). Remembered between pages -->
+        <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+            <button type="button" data-lang="bay" aria-pressed="false" title="Baybayin" aria-label="Baybayin">ᜊᜌ᜔</button>
+        </div>
+
+        <!-- contact shortcut: scrolls to the Contact Us form in the footer -->
+        <a class="icon-btn" id="navContact" href="#contact" data-i18n-aria="navContactAria" aria-label="Contact us">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg>
+        </a>
+    </div>
 </nav>
 
 <section class="page-content" id="about">
@@ -221,6 +251,8 @@
     </form>
 </footer>
 <script src="footer.js"></script>
+<script src="baybayin.js"></script>
+<script src="navbar.js"></script>
 
 <!-- Admin shortcut (bottom-right corner) -->
 <a href="login.html" class="admin-fab" title="Admin" aria-label="Admin"></a>

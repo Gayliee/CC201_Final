@@ -8,6 +8,8 @@
 
 <!-- style.css = shared site look (navbar, fonts, colors). bag.css = styles for this page only. -->
 <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="navbar.css">
+<script src="i18n.js"></script>
 <link rel="stylesheet" type="text/css" href="bag.css">
 <link rel="stylesheet" type="text/css" href="footer.css">
 </head>
@@ -22,11 +24,11 @@
 
     <!-- Page links. BAGS is the current page, so it gets the underline from the wireframe. -->
     <ul class="nav-links">
-        <li><a href="index.html" data-i18n="navHome">HOME</a></li>
-        <li><a href="about.html" data-i18n="navAbout">ABOUT</a></li>
-        <li><a href="bag.html" class="active" aria-current="page" data-i18n="navBags">BAGS</a></li>
-        <li><a href="region.html" data-i18n="navRegion">REGION</a></li>
-        <li><a href="blog.html" data-i18n="navBlog">BLOG</a></li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="bag.html" class="active" aria-current="page">BAGS</a></li>
+        <li><a href="region.html">REGION</a></li>
+        <li><a href="blog.html">BLOG</a></li>
     </ul>
 
     <div class="nav-actions">
@@ -46,6 +48,7 @@
         <div class="lang-toggle" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+            <button type="button" data-lang="bay" aria-pressed="false" title="Baybayin" aria-label="Baybayin">ᜊᜌ᜔</button>
         </div>
 
         <!-- FEATURE: contact shortcut. Scrolls to the Contact Us form in the footer -->
@@ -263,6 +266,8 @@
 </dialog>
 
 <!-- All of the page's behavior lives in bag.js -->
+<script src="bags-data.js"></script>
+<script src="baybayin.js"></script>
 <script src="bag.js"></script>
 <!-- Admin shortcut (bottom-right corner) -->
 <a href="login.html" class="admin-fab" title="Admin" aria-label="Admin"></a>

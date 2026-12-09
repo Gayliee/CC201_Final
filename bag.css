@@ -41,96 +41,7 @@ body.bags-page {
     outline-offset: 2px;
 }
 
-/* =====================================================
-   NAVBAR additions (icons, language toggle, active link)
-   ===================================================== */
-.nav-logo { display: block; line-height: 0; }
-.nav-logo img { display: block; }
-
-/* Current page link: underline, as in the wireframe */
-.nav-links a.active {
-    color: var(--maroon);
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-}
-
-.nav-actions {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Square outlined icon buttons (search, heart, mail, close) */
-.icon-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    background: var(--paper);
-    border: 1.5px solid var(--tan);
-    border-radius: 6px;
-    color: var(--brown);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-.icon-btn:hover { background: var(--maroon); border-color: var(--maroon); color: #fff; }
-.icon-btn svg {
-    width: 19px;
-    height: 19px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* Small number on the heart showing how many bags are saved */
-.badge {
-    position: absolute;
-    top: -7px;
-    right: -7px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    box-sizing: border-box;
-    background: var(--gold);
-    color: var(--brown);
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 18px;
-    text-align: center;
-    border-radius: 9px;
-}
-
-/* EN | FIL toggle: two buttons joined into one box */
-.lang-toggle {
-    display: flex;
-    border: 1.5px solid var(--tan);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--paper);
-}
-.lang-toggle button {
-    font-family: "Inter", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    height: 35px;
-    padding: 0 12px;
-    background: transparent;
-    color: var(--brown);
-    border: 0;
-    cursor: pointer;
-}
-.lang-toggle button + button { border-left: 1.5px solid var(--tan); }
-.lang-toggle button[aria-pressed="true"] { background: var(--maroon); color: #fff; }
-.lang-toggle button:not([aria-pressed="true"]):hover { background: var(--tan-soft); }
+/* NAVBAR: styles live in navbar.css, shared by every page */
 
 /* =====================================================
    PAGE TITLE + SEARCH BAR + SORT
@@ -622,9 +533,6 @@ body.bags-page {
 @media (max-width: 900px) {
     /* The fixed navbar wraps onto two rows, so reserve more space */
     :root { --nav-space: 132px; }
-    .navbar { grid-template-columns: 1fr auto; row-gap: 4px; padding: 8px 16px; }
-    .nav-logo img { height: 50px; width: auto; }
-    .nav-links { grid-column: 1 / -1; order: 3; justify-content: center; gap: 22px; font-size: 0.9rem; }
 }
 
 @media (max-width: 800px) {
@@ -659,8 +567,6 @@ body.bags-page {
     .bag-list { gap: 12px; }
     .product { padding: 8px 8px 10px; }
     .product-name { font-size: 0.95rem; }
-    .lang-toggle button { padding: 0 9px; }
-    .nav-actions { gap: 6px; }
 }
 
 /* Respect people who prefer less motion */
