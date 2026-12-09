@@ -32,6 +32,11 @@
 
     html { scroll-behavior: smooth; }
 
+    /* Every heading uses Fraunces (the navbar font) */
+    :where(h1, h2, h3, h4, h5, h6) {
+      font-family: "Fraunces", serif;
+    }
+
     body {
       margin: 0;
       color: var(--brown);
@@ -64,7 +69,7 @@
     .hero .page-title {
       max-width: none;
       margin: 0.83em 0;
-      font-family: "Inter", sans-serif;
+      font-family: "Fraunces", serif;
       font-weight: 700;
       font-size: 4rem;
       line-height: 1.6;
@@ -223,8 +228,8 @@
     .carry-heading h2 {
       margin: 9px 0 0;
       color: var(--red);
-      font: 700 clamp(2.5rem, 5vw, 4.9rem) / 0.9 "Inter", sans-serif;
-      letter-spacing: -0.08em;
+      font: 700 clamp(2.5rem, 5vw, 4.9rem) / 0.95 "Fraunces", serif;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
     }
 
@@ -490,8 +495,8 @@
 
     .article h3 {
       margin: 12px 0 8px;
-      font: 700 1.04rem / 1.14 "Inter", sans-serif;
-      letter-spacing: -0.05em;
+      font: 700 1.04rem / 1.2 "Fraunces", serif;
+      letter-spacing: 0;
       text-transform: uppercase;
     }
 

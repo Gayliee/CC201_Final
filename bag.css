@@ -52,9 +52,9 @@ body.bags-page {
     border-bottom: 2px solid var(--tan);
     background: var(--paper);
 }
-/* Same as "ABOUT HABINATIN" on the About page: Inter bold, red, thin gold underline */
+/* Same as "ABOUT HABINATIN" on the About page: Fraunces bold, red, thin gold underline */
 .page-head h1 {
-    font-family: "Inter", sans-serif;
+    font-family: "Fraunces", serif;
     font-weight: 700;
     font-size: 4rem;
     line-height: 1.6;

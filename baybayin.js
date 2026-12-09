@@ -72,13 +72,20 @@
        Inter and Fraunces have no Baybayin letters, so these extra font faces
        borrow them from Noto Sans Tagalog for just the Baybayin code range. */
     const TAGALOG_FONT = 'url(https://fonts.gstatic.com/s/notosanstagalog/v23/J7aFnoNzCnFcV9ZI-sUYuvote1R0wzExCcn3ew.woff2) format("woff2")';
+    // Each face uses the same weight range as the site's own font file
+    // (a different range makes the browser skip the real font for normal letters).
+    // The faces are only added while Baybayin is on.
+    const WEIGHTS = { Inter: '400 700', Fraunces: '400 900', Archivo: '400 800' };
     const style = document.createElement('style');
-    style.textContent = ['Inter', 'Fraunces', 'Archivo'].map(function (family) {
+    style.textContent = Object.keys(WEIGHTS).map(function (family) {
         return '@font-face{font-family:"' + family + '";src:' + TAGALOG_FONT +
-            ';font-weight:100 900;font-display:swap;unicode-range:U+1700-171F,U+1735-1736;}';
+            ';font-weight:' + WEIGHTS[family] + ';font-display:swap;unicode-range:U+1700-171F,U+1735-1736;}';
     }).join('') +
         'html.baybayin body{letter-spacing:normal}';
-    document.head.appendChild(style);
+    function useTagalogFont(on) {
+        if (on && !style.isConnected) document.head.appendChild(style);
+        if (!on && style.isConnected) style.remove();
+    }
 
     /* ---------- Convert the page ---------- */
     // Parts of the page left alone: the navbar (with the language buttons), code, and form fields
@@ -150,6 +157,7 @@
     function set(enabled, scope) {
         on = !!enabled;
         document.documentElement.classList.toggle('baybayin', on);
+        useTagalogFont(on);
         observer.disconnect();
         busy = true;
         if (on) {

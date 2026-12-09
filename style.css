@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+Tagalog&display=swap');
 
+/* Every heading uses Fraunces (the navbar font); rules below can still change size and weight */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: "Fraunces", serif;
+}
+
 body {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
@@ -183,8 +188,8 @@ p {
 }
 .section_bags h2,
 .split-section h2 {
-    font-family: "Inter", sans-serif;
-    font-weight: 800;
+    font-family: "Fraunces", serif;
+    font-weight: 700;
     font-size: clamp(1.6rem, 2.6vw, 2rem);
     letter-spacing: 0.01em;
     color: #922D1F;
@@ -384,7 +389,7 @@ a.bag-photo { display: block; }
 
 /* Match the About page heading on the three individual pages. */
 .page-content:is(#bag, #region, #blog) > h2 {
-    font-family: "Inter", sans-serif;
+    font-family: "Fraunces", serif;
     font-weight: 700;
     font-size: 4rem;
     overflow-wrap: anywhere;
